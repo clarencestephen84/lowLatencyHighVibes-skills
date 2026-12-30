@@ -1,12 +1,12 @@
-# One Stack, Two Models: the skills
+# lowLatencyHighVibes: the skills
 
-**Claude vs ChatGPT: optimizing workflows**
+**AI projects on small rigs and big ones**
 
-One task, run on Claude and on ChatGPT. Where each one slipped, and a workflow you can copy.
+Real AI projects, built and shown step by step: what you can do with one small graphics card, and what you can do with a lot more.
 
-This is the skills pack from the [One Stack, Two Models](https://onestacktwomodels.substack.com) newsletter. Most posts run one real task on both Claude and ChatGPT, score it with a script, and come with a skill. All the skills live here. The test behind each one (the prompt, the files, the answers and the scores) is added by the day its post goes out (the launch post's test is here before that).
+This is the skills pack from the [lowLatencyHighVibes](https://lowlatencyhighvibes.substack.com) newsletter. Most posts run one real task on both Claude and ChatGPT, score it with a script, and come with a skill. All the skills live here. The test behind each one (the prompt, the files, the answers and the scores) is added by the day its post goes out (the launch post's test is here before that).
 
-The newsletter is **One Stack, Two Models**. This GitHub repo is `one-stack-two-models-skills`, and the plugin you install from it is `one-stack-two-models`.
+The newsletter is **lowLatencyHighVibes**. This GitHub repo is `lowLatencyHighVibes-skills`, and the plugin you install from it is `lowlatencyhighvibes`.
 
 A skill is a small instruction file your AI reads when a task needs it. It is plain text. Read one before you install it: open `skills/<name>/SKILL.md`.
 
@@ -25,22 +25,22 @@ Pick the tool you use.
 **Claude Code** (the terminal tool), the whole pack. Paste this one line into a session, and it installs every skill:
 
 ```
-/plugin install one-stack-two-models --marketplace clarencestephen84/one-stack-two-models-skills
+/plugin install lowlatencyhighvibes --marketplace clarencestephen84/lowLatencyHighVibes-skills
 ```
 
 When you paste it, Claude Code asks twice before it installs. Press **y** to add the marketplace (this repo), then **Enter** on **Install for you (user scope)**. The line needs Claude Code 2.1.275 or later: `claude --version` in your terminal shows yours, and `claude update` gets the newest.
 
-That downloads this whole repo, tests included: about 0.4 MB, and 1.6 MB on your disk. Both grow as tests are added. To keep the tests off your disk (about 0.7 MB instead), run these two lines in your terminal. The download itself is the same size:
+That downloads this whole repo, tests included: about 0.4 MB, and 1.7 MB on your disk. Both grow as tests are added. To keep the tests off your disk (about 0.7 MB instead), run these two lines in your terminal. The download itself is the same size:
 
 ```
-claude plugin marketplace add clarencestephen84/one-stack-two-models-skills --sparse .claude-plugin skills
-claude plugin install one-stack-two-models@one-stack-two-models-skills
+claude plugin marketplace add clarencestephen84/lowLatencyHighVibes-skills --sparse .claude-plugin skills
+claude plugin install lowlatencyhighvibes@lowLatencyHighVibes-skills
 ```
 
 **Claude Code**, one skill only (2 to 17 KB each). In your terminal:
 
 ```
-curl -L -o skill.zip https://github.com/clarencestephen84/one-stack-two-models-skills/raw/main/zips/ask-the-doc.zip
+curl -L -o skill.zip https://github.com/clarencestephen84/lowLatencyHighVibes-skills/raw/main/zips/ask-the-doc.zip
 unzip skill.zip -d ~/.claude/skills
 ```
 
@@ -48,17 +48,17 @@ unzip skill.zip -d ~/.claude/skills
 
 1. **Open** **Settings** → **Capabilities**. Turn on **Code execution and file creation**.
 2. **Open** **Plugins** in the sidebar, or go to claude.ai/plugins → **Add** → **Add marketplace**.
-3. **Paste** `clarencestephen84/one-stack-two-models-skills` and install the pack.
+3. **Paste** `clarencestephen84/lowLatencyHighVibes-skills` and install the pack.
 
 **Claude app**, one skill only: download `zips/ask-the-doc.zip` from this page, then **Plugins** → **Add** → **Upload plugin** and pick the file. If your sidebar has **Customize** instead of **Plugins**: **Customize** → **Skills** → **+** → **Create skill** → **Upload a skill**. Those are the names in Anthropic's help pages on December 23, 2026. I have not clicked through them myself.
 
 **ChatGPT app**, any plan, no install:
 
-1. **Copy** the text of [`chatgpt/show-your-maths.md`](https://github.com/clarencestephen84/one-stack-two-models-skills/blob/main/chatgpt/show-your-maths.md).
+1. **Copy** the text of [`chatgpt/show-your-maths.md`](https://github.com/clarencestephen84/lowLatencyHighVibes-skills/blob/main/chatgpt/show-your-maths.md).
 2. **Open** **Settings** → **Personalization** → **Custom instructions**.
 3. **Paste** it and click **Save**.
 
-That is one skill. For another, copy its text from [`chatgpt/`](https://github.com/clarencestephen84/one-stack-two-models-skills/tree/main/chatgpt) instead. If the app shows a choice under **Custom instructions**, pick **ChatGPT**. The box holds **one** paste-in at a time: a second one replaces the first or no longer fits. Every paste-in here is 1,480 characters or less, and the limit on the free plan is 1,500.
+That is one skill. For another, copy its text from [`chatgpt/`](https://github.com/clarencestephen84/lowLatencyHighVibes-skills/tree/main/chatgpt) instead. If the app shows a choice under **Custom instructions**, pick **ChatGPT**. The box holds **one** paste-in at a time: a second one replaces the first or no longer fits. Every paste-in here is 1,480 characters or less, and the limit on the free plan is 1,500.
 
 I have not clicked through the steps for the two apps myself, and nothing in the pack has been run in either app.
 
@@ -67,7 +67,7 @@ To use more than one, or to keep one to one kind of work, give each its own **Pr
 **Codex** (OpenAI's terminal tool). Type this in a session, with the skill you want at the end:
 
 ```
-$skill-installer install https://github.com/clarencestephen84/one-stack-two-models-skills/tree/main/skills/ask-the-doc
+$skill-installer install https://github.com/clarencestephen84/lowLatencyHighVibes-skills/tree/main/skills/ask-the-doc
 ```
 
 **By hand, any tool.** Copy a folder from `skills/` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Or clone this repo and run `./install.sh`, which does that copy for every skill and nothing else. It never replaces a skill you already have.
@@ -76,7 +76,7 @@ $skill-installer install https://github.com/clarencestephen84/one-stack-two-mode
 
 | How you installed it | Type this |
 |---|---|
-| Claude Code, the plugin | `/one-stack-two-models:ask-the-doc your question` |
+| Claude Code, the plugin | `/lowlatencyhighvibes:ask-the-doc your question` |
 | Claude Code, a skill folder (one skill, by hand, or `install.sh`) | `/ask-the-doc your question` |
 | Claude app | Type `/` and pick the skill, or just describe the task |
 | Codex | `$ask-the-doc your question` |
@@ -132,8 +132,8 @@ Found a test that was unfair? Open an issue here. A fair complaint gets a re-run
 - **Claude Code, the plugin.** Two lines in your terminal. The first fetches the new list, the second updates the skills. The first alone changes nothing:
 
 ```
-claude plugin marketplace update one-stack-two-models-skills
-claude plugin update one-stack-two-models@one-stack-two-models-skills
+claude plugin marketplace update lowLatencyHighVibes-skills
+claude plugin update lowlatencyhighvibes@lowLatencyHighVibes-skills
 ```
 
 - **Skill folders, Claude Code or Codex** (from `install.sh`, by hand or `$skill-installer`). In your clone of this repo:
@@ -150,7 +150,7 @@ git pull
 
 ## Remove
 
-- Claude Code, the plugin: `claude plugin uninstall one-stack-two-models@one-stack-two-models-skills` in your terminal.
+- Claude Code, the plugin: `claude plugin uninstall lowlatencyhighvibes@lowLatencyHighVibes-skills` in your terminal.
 - Claude app: **Plugins** → the pack or skill → turn it off or remove it.
 - ChatGPT app: delete the text from Custom instructions.
 - Skill folders: delete the folder from `~/.claude/skills/`, `~/.agents/skills/` or `~/.codex/skills/`.
