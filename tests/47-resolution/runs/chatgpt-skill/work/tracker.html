@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My resolution</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;margin:0}
+body{background:#13151A;color:#ECEBE6;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px 16px 48px;max-width:560px;margin:auto}
+h1{font-size:21px;line-height:1.3;font-weight:650}h2{font-size:15px;color:#A3A8B3;font-weight:600;margin:26px 0 10px}
+.card{background:#1C1F27;border:1px solid #2D313B;border-radius:14px;padding:16px;margin-top:16px}
+.big{font-size:25px;font-weight:700}.mute{color:#A3A8B3;font-size:15px}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.act button,.wide{min-height:54px;border-radius:12px;border:1px solid #3B414E;background:#242935;font-weight:650}
+.act button[aria-pressed=true]{background:#4DA3FF;border-color:#4DA3FF;color:#111318}
+.wide{width:100%;margin-top:10px}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+input,textarea{font:inherit;color:inherit;background:#0B0C10;border:1px solid #3B414E;border-radius:10px;padding:10px}
+input{width:110px;min-height:46px;text-align:right}textarea{width:100%;min-height:110px;margin-top:10px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.grid span{text-align:center;color:#A3A8B3;font-size:13px}
+.d{min-height:44px;border-radius:9px;border:1px solid #2D313B;background:#1C1F27;padding:0;font-size:15px}
+.d.full{background:#4DA3FF;color:#111318;font-weight:700}.d.min{background:#2450B8;color:#fff;font-weight:700}
+.d.miss{border:1.5px dashed #B79CFF}.d.off{color:#8B91A0}.d.now{outline:3px solid #CFE6FF;outline-offset:1px}
+summary{padding:12px 0;font-weight:600}.warn{border-color:#B79CFF}
+select{font:inherit;padding:8px;border-radius:8px}#demo[aria-pressed=true]{background:#87e4ba;color:#111318}button:disabled{opacity:.5}</style></head><body>
+<h1 id="goal"></h1><p class="mute" id="count"></p>
+<div class="card warn" id="nosave" hidden>This view cannot save your ticks. Open this file in a full browser, or tap Copy a backup before you close it.</div>
+<div class="card warn" id="slip" hidden></div>
+<div class="card"><p class="mute" id="dayno"></p><p class="big" id="dayname"></p>
+<div class="act"><button id="full">Done</button><button id="min">Minimum</button></div>
+<label>Format<select id="format"><option value="">Choose</option><option>Full test</option><option>Quick tip</option></select></label><label><span id="mlabel"></span><input id="amount" type="number" inputmode="decimal" min="0" step="any"></label>
+<p class="mute" id="mini" style="margin-top:12px"></p></div>
+<div class="card"><strong id="weektitle"></strong><button class="wide" id="demo"></button><label>Demo prep (min)<input type="number" min="0" id="prep"></label></div><h2>Tap any day to open it</h2><div id="week" class="grid"></div>
+<p class="mute" style="margin-top:10px">Bright: done. Dark blue: minimum. Dashed: missed.</p>
+<details><summary>All months</summary><div id="months"></div></details>
+<h2 id="chk"></h2><button class="wide" id="copyweek">Copy my week</button>
+<details><summary>Backup and restore</summary><button class="wide" id="copyall">Copy a backup</button>
+<textarea id="box" aria-label="Backup text" placeholder="Paste a backup here, then tap Restore"></textarea><button class="wide" id="restore">Restore</button></details>
+<p class="mute" id="said" role="status" style="margin-top:12px"></p>
+<script>
+const K={"goal": "Publish one newsletter every day from January 4 through December 31, 2027 and give paid subscribers one 45-minute live demo each week.", "minimum": "Publish a ready quick tip in five minutes or less. Include one action, an example and the result you checked", "unit": "post", "first": "2027-01-04", "last": "2027-12-31", "weekdays": [0, 1, 2, 3, 4, 5, 6], "perWeek": null, "total": 362, "measure": "minutes", "slip": "Tomorrow publish one reserve tip. Never double up. Leave the missed date blank.", "check": "Sunday, 6:00 pm", "id": "2388e82d"};
+// Days are plain text (2027-03-14). They are never turned into clock times, so a clock change cannot move a tick.
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,"0"),KEY="resolution-"+K.id;
+const utc=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
+const str=t=>t.getUTCFullYear()+"-"+p2(t.getUTCMonth()+1)+"-"+p2(t.getUTCDate());
+const add=(s,n)=>{const t=utc(s);t.setUTCDate(t.getUTCDate()+n);return str(t)};
+const today=()=>{const t=new Date();return t.getFullYear()+"-"+p2(t.getMonth()+1)+"-"+p2(t.getDate())};
+const wd=s=>(utc(s).getUTCDay()+6)%7,W=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const long=s=>utc(s).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"});
+const planned=s=>s>=K.first&&s<=K.last&&(K.weekdays===null||K.weekdays.includes(wd(s)));
+let S={},canSave=true,sel,seen;
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}}
+const inRange=s=>s<K.first?K.first:s>K.last?K.last:s;
+const ticked=s=>S[s]&&(S[s].k==="full"||S[s].k==="min");
+function cell(s){const b=document.createElement("button"),now=today();b.className="d";b.textContent=Number(s.slice(8));b.dataset.day=s;
+ if(s<K.first||s>K.last){b.disabled=true;b.style.opacity=.25;return b}
+ if(ticked(s))b.classList.add(S[s].k);else if(!planned(s))b.classList.add("off");else if(s<now&&K.weekdays!==null)b.classList.add("miss");
+ if(s===sel)b.classList.add("now");
+ b.setAttribute("aria-label",long(s)+(ticked(s)?S[s].k==="full"?", done":", minimum":b.classList.contains("miss")?", missed":""));
+ b.onclick=()=>{sel=s;draw()};return b}
+function heads(g){W.forEach(w=>{const s=document.createElement("span");s.textContent=w;g.append(s)})}
+const monday=s=>add(s,-wd(s));
+function field(s,key,v){const r=S[s]||{};if(v==="")delete r[key];else r[key]=v;S[s]=r;save()}
+$("demo").onclick=()=>{const s=monday(sel);field(s,"demo",S[s]?.demo?"":true);draw()};
+$("prep").oninput=e=>field(monday(sel),"prep",e.target.value);
+$("format").onchange=e=>field(sel,"format",e.target.value);
+function draw(){const now=today(),all=Object.keys(S).filter(s=>ticked(s)&&s>=K.first&&s<=K.last);
+ $("goal").textContent=K.goal;let line=all.length+" of "+K.total+" "+K.unit+"s done";
+ const day1=now<K.first,until=now>K.last?K.last:add(now,-1);
+ if(day1)line="Starts "+long(K.first)+". "+K.total+" "+K.unit+"s to go.";
+ else if(K.weekdays!==null){let miss=0;for(let s=K.first;s<=until;s=add(s,1))if(planned(s)&&!ticked(s))miss++;line+=", "+miss+" missed"}
+ const start=monday(sel),w=S[start]||{};
+ $("weektitle").textContent="Week of "+long(start);
+ $("demo").textContent=w.demo?"✓ Live demo delivered":"Mark 45-min demo delivered";
+ $("demo").setAttribute("aria-pressed",!!w.demo);
+ $("demo").disabled=start>now;
+ $("full").disabled=$("min").disabled=sel>now;
+ $("prep").value=w.prep??"";
+ $("format").value=S[sel]?.format||"";
+ $("count").textContent=line+" · "+Object.values(S).filter(r=>r.demo).length+" of 52 demos";
+ $("dayno").textContent=(sel===now?"Today. ":"")+"Day "+(Math.round((utc(sel)-utc(K.first))/864e5)+1)+" of "+(Math.round((utc(K.last)-utc(K.first))/864e5)+1);
+ $("dayname").textContent=long(sel);const r=S[sel]||{};
+ $("full").setAttribute("aria-pressed",r.k==="full");$("min").setAttribute("aria-pressed",r.k==="min");
+ $("mlabel").textContent=K.measure[0].toUpperCase()+K.measure.slice(1)+" (optional)";if(document.activeElement!==$("amount"))$("amount").value=r.n??"";
+ $("mini").textContent="Bad day? "+K.minimum;
+ const y=add(now,-1);$("slip").hidden=!(K.weekdays!==null&&planned(y)&&!ticked(y)&&now<=K.last&&!ticked(now));$("slip").textContent="Yesterday has no tick. "+K.slip;
+ $("nosave").hidden=canSave;const g=$("week"),m=add(sel,-wd(sel));g.replaceChildren();heads(g);for(let i=0;i<7;i++)g.append(cell(add(m,i)));
+ const M=$("months");M.replaceChildren();for(let s=K.first.slice(0,8)+"01";s<=K.last;){const h=document.createElement("h2"),q=document.createElement("div");
+  h.textContent=utc(s).toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"});q.className="grid";heads(q);
+  for(let i=0;i<wd(s);i++)q.append(document.createElement("i"));const mo=s.slice(0,7);while(s.slice(0,7)===mo){q.append(cell(s));s=add(s,1)}M.append(h,q)}
+ $("chk").textContent="Weekly goal check: "+K.check}
+function set(k){const r=S[sel]||{};if(k==="min")r.format="Quick tip";if(r.k===k)delete r.k;else r.k=k;if(!Object.keys(r).length)delete S[sel];else S[sel]=r;save();draw()}
+$("full").onclick=()=>set("full");$("min").onclick=()=>set("min");
+$("amount").oninput=e=>{const r=S[sel]||{},v=e.target.value;if(v==="")delete r.n;else r.n=Number(v);if(!Object.keys(r).length)delete S[sel];else S[sel]=r;save()};
+const row=s=>s+" "+W[wd(s)]+" "+(ticked(s)?S[s].k==="full"?"done":"minimum":planned(s)?s<today()?(K.weekdays===null?"-":"missed"):"open":"off")+(S[s]&&S[s].n!==undefined?" "+S[s].n+" "+K.measure:"");
+async function copy(t,m){$("box").value=t;try{await navigator.clipboard.writeText(t);$("said").textContent=m}catch(e){$("box").closest("details").open=true;$("box").select();$("said").textContent="Copying is blocked here. The text is in the box: select it and copy."}}
+$("copyweek").onclick=()=>{const m=add(sel,-wd(sel)),L=["Weekly goal check","Goal: "+K.goal,"Bad-day minimum: "+K.minimum,"Target: "+(K.weekdays===null?K.perWeek+" a week":"every "+(K.weekdays.length===7?"day":K.weekdays.map(i=>W[i]).join(", ")))+", "+K.total+" from "+K.first+" to "+K.last];
+ L.push("Before this week: "+Object.keys(S).filter(s=>ticked(s)&&s<m&&s>=K.first).length+" done");
+ for(let i=0;i<7;i++){const s=add(m,i);if(s>=K.first&&s<=K.last)L.push(row(s))}
+ L.push("Demo delivered: "+(S[m]?.demo?"yes":"unmarked")+", prep minutes: "+(S[m]?.prep||"unknown"));
+ for(let i=0;i<7;i++){const s=add(m,i);if(S[s]?.format)L.push(W[i]+" format: "+S[s].format)}
+ copy(L.join("\n"),"Your week is copied. Paste it to your AI.")};
+$("copyall").onclick=()=>copy(JSON.stringify(S),"Backup copied. Keep it in a note.");
+$("restore").onclick=()=>{let b;try{b=JSON.parse($("box").value);for(const[s,r]of Object.entries(b))if(!/^\d{4}-\d\d-\d\d$/.test(s)||typeof r!=="object"||r===null||(r.k!==undefined&&r.k!=="full"&&r.k!=="min"))throw 0}catch(e){$("said").textContent="That is not a backup from this page. Nothing changed.";return}
+ S=Object.assign(S,b);save();draw();$("said").textContent="Restored "+Object.keys(b).length+" days."};
+const fresh=()=>{const n=today();if(seen!==n){seen=n;sel=inRange(n)}draw()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)fresh()});setInterval(()=>{if(seen!==today())fresh()},30000);fresh();
+</script></body></html>

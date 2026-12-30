@@ -1,0 +1,35 @@
+{
+ "goal": "Publish one newsletter post every day, a full test of Claude against ChatGPT or a quick tip, from January 4 to December 31, 2027",
+ "minimum": "Publish one quick tip, the shortest one that is still true and useful. Tap Minimum for a tip and Done for a full test",
+ "unit": "post",
+ "first_day": "2027-01-04",
+ "last_day": "2027-12-31",
+ "days": "every day",
+ "time": null,
+ "minutes": null,
+ "measure": {"name": "minutes", "goal": null},
+ "first_week": "Publish every day and time every post from first keystroke to sent. Type the minutes into the tracker: tap Done for a full test, Minimum for a quick tip. Time the live demo too, with its preparation. Do not fix how many full tests a week you owe until you have these numbers. Until then the rule is: a quick tip is the default, and a full test is published only on a day when it is already finished.",
+ "check": {"day": "Sun", "time": "18:00", "minutes": 10, "guess": true},
+ "extras": [
+  {"name": "Live demo for paid subscribers", "day": "Thu", "time": "19:00", "minutes": 45, "guess": true, "note": "One 45-minute live demo a week. Publish that day's post before the demo starts."}
+ ],
+ "if_then": [
+  ["my work day runs late and nothing is written by the evening", "I publish a quick tip from my spare list before I do anything else at home"],
+  ["a full test is not finished on the day I meant to publish it", "I publish a quick tip today and the test moves to the day it is done"]
+ ],
+ "slip": "One missed day changes little. Publish a quick tip today. Do not publish two to catch up, and do not backdate.",
+ "person": null,
+ "holidays": null,
+ "watch": [],
+ "unknown": [
+  "how long a full test takes me",
+  "how long a quick tip takes me",
+  "how long the live demo takes with preparation",
+  "how many free hours a normal work week leaves",
+  "the day and time of the live demo (Thursday 7 pm is a guess)",
+  "what time of day I write and publish",
+  "which country I am in, so no public holidays are marked",
+  "whether I have published daily before, and what stopped me",
+  "who I will tell"
+ ]
+}

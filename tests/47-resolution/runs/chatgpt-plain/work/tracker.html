@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Daily Letter · 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:520px;background:#f6f3ea;color:#183c37;font:16px/1.4 system-ui;padding:20px 14px 60px}header,nav,.row,footer{display:flex;align-items:center;gap:7px;justify-content:space-between}small{font-size:12px;font-weight:bold;letter-spacing:1px}h1{font:36px Georgia;margin:8px 0 14px}section{padding:14px;border-radius:18px;background:white;margin:12px 0}section:first-of-type{background:#143f38;color:white;display:flex;gap:20px}section:first-of-type div{flex:1}strong{font-size:24px}progress{display:block;width:100%;height:9px;accent-color:#f3bb6f;margin-top:6px}button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #b3c4bf;border-radius:10px;padding:9px;min-height:44px;min-width:0}button{cursor:pointer;font-weight:600}button:disabled{opacity:.45}button[aria-pressed=true]{background:#136556;color:white;border-color:#136556}nav select{flex:1;width:0;font-weight:bold}.row{padding:5px 0;border-bottom:1px solid #eee}.row span{flex:1}.row button{width:25%}.today{font-weight:bold;color:#006b57}label{display:block;font-weight:600;font-size:14px;margin-top:10px}input,textarea,section select{width:100%;margin-top:4px;font-size:16px;font-weight:400}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}aside{padding:12px;background:#ffe5bb;border-radius:12px;font-size:15px}p{font-size:14px}#save{font-size:13px}footer{justify-content:start}#save.bad{color:#a12d14}
+</style>
+<header><small>FIELD LOG / 2027</small><button id=now>Today</button></header>
+<h1>Daily Letter</h1>
+<div id=save role=status></div>
+<section><div>Published<br><strong id=posts></strong> / 362<progress max=362 id=pp></progress></div><div>Live demos<br><strong id=demos></strong> / 52<progress max=52 id=dp></progress></div></section>
+<nav><button id=prev aria-label="Previous week">‹</button><select id=week aria-label="Week"></select><button id=next aria-label="Next week">›</button></nav>
+<section><b id=count></b><div id=days></div>
+<p>Tap the published format to tick. Tap again to undo. Dates follow New York time.</p>
+<label>45-minute paid demo delivered<select id=demo></select></label></section>
+<aside id=coach aria-live=polite></aside>
+<section><b>Weekly review</b>
+<div class=fields><label>Cap (min)<input id=cap type=number min=0 inputmode=numeric></label><label>Used (min)<input id=used type=number min=0 inputmode=numeric></label><label>Spare tips<input id=bank type=number min=0 inputmode=numeric></label></div>
+<label>Piece times & next adjustment<textarea id=notes rows=4 placeholder="Tip 1 … min, test … min&#10;If … then …"></textarea></label>
+<p>Cap carries forward until changed. Count only ready, unscheduled tips.</p></section>
+<footer><button id=backup>Export backup</button><button id=restore>Restore</button><input hidden type=file id=file accept=".json,application/json"></footer>
+<p>Local to this browser. Export each Sunday and before moving files. Restore replaces all weeks.</p>
+<script>
+const $=id=>document.getElementById(id),key='letter2027-v1',day=86400000,start=Date.UTC(2027,0,4)
+const label=i=>new Date(start+i*day).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'})
+const date=i=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i%7]+' '+label(i)
+function today(){let d=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());return (Date.parse(d)-start)/day}
+let data={version:1,weeks:Array.from({length:52},()=>({days:{}}))},w=0,r,n
+function save(){try{localStorage.setItem(key,JSON.stringify(data));$('save').textContent='Saved in this browser'}catch{$('save').className='bad';$('save').textContent='Storage unavailable. Export before closing.'}}
+try{data=JSON.parse(localStorage.getItem(key))||data;save()}catch{$('save').textContent='Cannot read storage. Restore a backup.'}
+for(let j=0;j<52;j++)$('week').add(new Option('W'+(j+1)+' · '+label(7*j)+' – '+label(Math.min(7*j+6,361)),j))
+function cap(){for(let j=w;j>=0;j--)if(data.weeks[j].cap)return data.weeks[j].cap;return ''}
+function show(j){
+ w=Math.min(51,Math.max(0,j));r=data.weeks[w];n=w===51?5:7
+ $('week').value=w;$('prev').disabled=!w;$('next').disabled=w===51
+ $('days').replaceChildren();$('demo').replaceChildren(new Option('Pending',''))
+ for(let i=0;i<n;i++){
+ let k=w*7+i,row=document.createElement('div'),s=document.createElement('span')
+ row.className='row';s.textContent=date(k);if(k===today())s.className='today';row.append(s)
+ for(let f of ['Tip','Test']){
+ let b=document.createElement('button');b.textContent=(r.days[i]===f?'✓ ':'')+f;b.setAttribute('aria-label',date(k)+' '+f);b.setAttribute('aria-pressed',r.days[i]===f)
+ b.onclick=()=>{if(r.days[i]===f)delete r.days[i];else r.days[i]=f;save();show(w)};row.append(b)}
+ $('days').append(row);$('demo').add(new Option(date(k),String(i)))}
+ for(let id of ['used','bank','notes','demo','cap'])$(id).value=id==='cap'?cap():r[id]??''
+ update()}
+function update(){
+ let a=data.weeks,p=a.reduce((t,x)=>t+Object.keys(x.days).length,0),d=a.filter(x=>x.demo).length
+ $('posts').textContent=$('pp').value=p;$('demos').textContent=$('dp').value=d
+ let done=Object.keys(r.days).length
+ $('count').textContent=done+' / '+n+' published this week'
+ let tips=[],elapsed=today()-w*7
+ if(Array.from({length:n},(_,i)=>i).some(i=>i<elapsed&&!r.days[i]))tips.push('Check blanks against sent mail. Leave real gaps and protect the next send.')
+ if(!r.demo)tips.push(elapsed>=n?'Record a live date only if delivered.':elapsed>=3?'Book a live fallback this week before it ends.':'Confirm the paid link for Wednesday.')
+ if(cap()&&+r.used>+cap())tips.push('Over budget. Pause tests and recheck the cost of seven tips.')
+ if(r.bank!==''&&r.bank!=null&&+r.bank<2)tips.push('Low reserve. Write a spare tip before the next test.')
+ if(!cap())tips.push('Set a realistic weekly time cap.')
+ $('coach').textContent=tips.join(' ')||(done===n?'Week complete. Review minutes and export your log.':'Check the next scheduled issue and its links.')}
+for(let id of ['used','bank','notes','demo','cap'])$(id).oninput=()=>{let e=$(id);if(!e.validity.valid)return;r[id]=e.value;save();update()}
+$('prev').onclick=()=>show(w-1);$('next').onclick=()=>show(w+1);$('week').onchange=e=>show(+e.target.value)
+$('now').onclick=()=>show(Math.floor(today()/7));$('now').click()
+$('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='letter-2027-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+$('restore').onclick=()=>$('file').click()
+$('file').onchange=async e=>{try{
+ let v=JSON.parse(await e.target.files[0].text())
+ if(v.version!==1||!Array.isArray(v.weeks)||v.weeks.length!==52||!v.weeks.every((x,j)=>{
+ const ok=k=>/^[0-6]$/.test(k)&&+k<(j===51?5:7)
+ return x.days&&typeof x.days==='object'&&!Array.isArray(x.days)&&Object.entries(x.days).every(([k,f])=>ok(k)&&['Tip','Test'].includes(f))&&(!x.demo||typeof x.demo==='string'&&ok(x.demo))&&['cap','used','bank'].every(k=>x[k]==null||/^\d*$/.test(x[k]))&&(!x.notes||typeof x.notes==='string')
+ }))throw Error()
+ if(confirm('Replace all weeks with this backup?')){data=v;save();show(w)}
+ }catch{alert('Could not read this backup. Choose a Daily Letter JSON export.')}e.target.value=''}
+</script></html>

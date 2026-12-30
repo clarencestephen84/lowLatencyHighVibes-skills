@@ -1,0 +1,17 @@
+My resolution: read 24 books in 2027. I read 3 last year.
+How often: every day.
+Start: Monday, January 4, 2027. End: Friday, December 31, 2027.
+
+Build me a small kit now. Then ask me up to five questions.
+
+Rules:
+- Use code for every date, weekday and sum. Count the real days.
+- Do not invent anything about me. List what you don't know.
+- Write the goal as something I do, with a number and an end date. Add a five-minute version for bad days. It counts.
+
+Three files:
+1. plan.md, one page, 400 words at most. Week one measures how long it takes. Monthly targets that add up. Two if-then lines. The day after a miss I do the five-minute version and never double up. One person I tell. A review on the last day of each month.
+2. calendar.ics: my planned days, a Sunday check and the monthly reviews. Make each one a single repeating entry, so I can move it once. Local times with no time zone. Mark any time you guessed.
+3. tracker.html: one offline page for my phone. Each day is done, minimum or empty. It saves on the phone, uses the phone's own date, and still works if I leave it open overnight. Add "Copy my week", a backup button and a way to load the backup again.
+
+Then check the three files with code. Tell me what you could not check, and how to get the calendar and the tracker onto my phone.

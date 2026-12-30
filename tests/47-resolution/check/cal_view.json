@@ -1,0 +1,88 @@
+{
+ "claude": {
+  "entries": 18,
+  "repeat": 5,
+  "days": [
+   [
+    "Sat, Mar 13",
+    [
+     [
+      "9:00 am",
+      "Full test session"
+     ],
+     [
+      "8:30 pm",
+      "Newsletter: tick today, confirm tomorrow is scheduled"
+     ]
+    ]
+   ],
+   [
+    "Sun, Mar 14",
+    [
+     [
+      "9:00 am",
+      "Batch: write and schedule next week's posts"
+     ],
+     [
+      "11:00 am",
+      "Weekly goal check (15 min)"
+     ],
+     [
+      "8:30 pm",
+      "Newsletter: tick today, confirm tomorrow is scheduled"
+     ]
+    ]
+   ],
+   [
+    "Mon, Mar 15",
+    [
+     [
+      "8:30 pm",
+      "Newsletter: tick today, confirm tomorrow is scheduled"
+     ]
+    ]
+   ]
+  ]
+ },
+ "chatgpt": {
+  "entries": 624,
+  "repeat": 0,
+  "days": [
+   [
+    "Sat, Mar 13",
+    [
+     [
+      "7:30 am",
+      "Verify newsletter + log"
+     ],
+     [
+      "10:00 am",
+      "Batch + schedule newsletter"
+     ]
+    ]
+   ],
+   [
+    "Sun, Mar 14",
+    [
+     [
+      "7:30 am",
+      "Verify newsletter + log"
+     ],
+     [
+      "6:00 pm",
+      "Weekly review + backup"
+     ]
+    ]
+   ],
+   [
+    "Mon, Mar 15",
+    [
+     [
+      "7:30 am",
+      "Verify newsletter + log"
+     ]
+    ]
+   ]
+  ]
+ }
+}

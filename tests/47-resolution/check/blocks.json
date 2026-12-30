@@ -1,0 +1,64 @@
+{
+ "kit-claude": {
+  "plan_words": 393,
+  "months": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "entries": 3,
+  "tracker": "11 of 11",
+  "questions": 5
+ },
+ "kit-chatgpt": {
+  "plan_words": 334,
+  "months": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "entries": 3,
+  "tracker": "11 of 11",
+  "questions": 5
+ },
+ "coach-claude": 119,
+ "miss-claude": 111,
+ "price-claude": 188,
+ "price-claude-hours": 690,
+ "price-claude-end": "July 25, 2034",
+ "price-claude-minutes": 115,
+ "coach-chatgpt": 90,
+ "miss-chatgpt": 88,
+ "price-chatgpt": 174,
+ "price-chatgpt-hours": 750,
+ "price-chatgpt-end": "March 22, 2035",
+ "price-chatgpt-minutes": 125,
+ "stop-claude": {
+  "nights": 178,
+  "target": 150,
+  "words": 490
+ },
+ "stop-chatgpt": {
+  "nights": 178,
+  "target": 178,
+  "words": 401
+ }
+}

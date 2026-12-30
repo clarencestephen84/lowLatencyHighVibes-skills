@@ -1,0 +1,67 @@
+{
+  "rows": 500,
+  "total": "73776.25",
+  "by_category": {
+    "Dining": "3363.16",
+    "Groceries": "12146.34",
+    "Health": "6257.63",
+    "Housing": "34200.00",
+    "Shopping": "4639.03",
+    "Subscriptions": "779.64",
+    "Transport": "2656.66",
+    "Travel": "5878.92",
+    "Utilities": "3854.87"
+  },
+  "by_month": {
+    "01": "6479.87",
+    "02": "4159.48",
+    "03": "5672.34",
+    "04": "6868.85",
+    "05": "6920.04",
+    "06": "6804.28",
+    "07": "8521.92",
+    "08": "6559.53",
+    "09": "5000.60",
+    "10": "4840.41",
+    "11": "5684.99",
+    "12": "6263.94"
+  },
+  "top_month": "07",
+  "top_month_total": "8521.92",
+  "double_charges": [
+    {
+      "date": "03/08/2026",
+      "description": "THAI VILLA",
+      "amount": "94.17"
+    },
+    {
+      "date": "04/23/2026",
+      "description": "DELTA AIR LINES",
+      "amount": "413.33"
+    },
+    {
+      "date": "06/06/2026",
+      "description": "COSTCO WHSE",
+      "amount": "132.11"
+    },
+    {
+      "date": "06/27/2026",
+      "description": "THAI VILLA",
+      "amount": "47.39"
+    },
+    {
+      "date": "07/01/2026",
+      "description": "UBER *TRIP",
+      "amount": "48.38"
+    },
+    {
+      "date": "08/23/2026",
+      "description": "TARGET",
+      "amount": "127.11"
+    }
+  ],
+  "double_charge_total": "862.49",
+  "total_without_double_charges": "72913.76",
+  "refund_rows": 6,
+  "refund_total": "-1047.20"
+}

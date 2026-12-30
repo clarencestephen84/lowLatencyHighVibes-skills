@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14181f">
+<title>Daily Newsletter 2027</title>
+<style>
+:root{
+  --bg:#f4f5f7;--card:#fff;--ink:#14181f;--mute:#5b6472;--line:#dfe3e9;
+  --tip:#1f6feb;--tip-bg:#dbe8ff;--full:#0f7b5f;--full-bg:#d3f1e6;
+  --miss:#b42318;--miss-bg:#fde1de;--warn:#8a5a00;--warn-bg:#fff1cc;--ok-bg:#e3f4e8;--ok:#1a6b34;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1116;--card:#181d25;--ink:#eef1f5;--mute:#9aa4b2;--line:#2b323d;
+  --tip:#6ea8ff;--tip-bg:#17305c;--full:#4fd1a5;--full-bg:#0f3d30;
+  --miss:#ff8a7d;--miss-bg:#4a1a16;--warn:#ffd166;--warn-bg:#40300a;--ok-bg:#143321;--ok:#7ddc9a;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) 12px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:0 auto}
+h1{font-size:20px;margin:16px 0 2px}
+h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+p{margin:0 0 8px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.big{font-size:22px;font-weight:700;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:48px;padding:8px 14px;cursor:pointer}
+button:active{transform:scale(.98)}
+.pick{flex:1;min-width:130px;font-weight:600;min-height:64px}
+.pick.on.tip{background:var(--tip-bg);border-color:var(--tip);color:var(--tip)}
+.pick.on.full{background:var(--full-bg);border-color:var(--full);color:var(--full)}
+.pick.on.miss{background:var(--miss-bg);border-color:var(--miss);color:var(--miss)}
+label{font-size:14px;color:var(--mute)}
+input[type=number],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+input[type=number]{width:92px}
+textarea{width:100%;min-height:90px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+.check{display:flex;gap:12px;align-items:center;min-height:48px;font-size:16px;color:var(--ink)}
+.check input{width:26px;height:26px;flex:none}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 12px}
+.cell{border:1px solid var(--line);border-radius:9px;min-height:46px;padding:3px 0;text-align:center;font-size:12px;color:var(--mute);background:transparent;display:flex;flex-direction:column;justify-content:center;line-height:1.2;min-width:0}
+.cell b{display:block;font-size:14px;color:var(--ink)}
+.cell.tip{background:var(--tip-bg);border-color:var(--tip)} .cell.tip b{color:var(--tip)}
+.cell.full{background:var(--full-bg);border-color:var(--full)} .cell.full b{color:var(--full)}
+.cell.miss{background:var(--miss-bg);border-color:var(--miss)} .cell.miss b{color:var(--miss)}
+.cell.blank{border-style:dashed;border-color:var(--warn)}
+.cell.today{outline:3px solid var(--ink);outline-offset:1px}
+.cell.off{visibility:hidden}
+.cell.future{opacity:.45}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat .n{font-size:24px;font-weight:700}
+.stat .l{font-size:13px;color:var(--mute)}
+.note{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.note.ok{background:var(--ok-bg);color:var(--ok)}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+.note.bad{background:var(--miss-bg);color:var(--miss)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:48px;padding:0;font-size:22px}
+.step .n{font-size:24px;font-weight:700;min-width:36px;text-align:center}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{font-weight:600;min-height:40px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+summary span{font-weight:400;color:var(--mute);font-size:14px}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:11px;color:var(--mute);text-align:center}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(92vw,420px);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.legend{font-size:13px;color:var(--mute)}
+.field{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+.result{font-weight:600;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Daily Newsletter 2027</h1>
+  <div class="sub" id="sub"></div>
+  <div id="storeWarn"></div>
+  <div class="card" id="today"></div>
+  <div class="card" id="coach"></div>
+  <div class="card" id="week"></div>
+  <div class="card" id="stats"></div>
+  <div class="card" id="timing"></div>
+  <div class="card" id="year"></div>
+  <div class="card" id="backup">
+    <h2>Backup</h2>
+    <p class="legend">Your ticks are saved only in this browser on this phone. Copy a backup after each weekly check and keep it in your notes app.</p>
+    <textarea id="bk" aria-label="Backup data"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button data-act="export">Show backup</button>
+      <button data-act="copy">Copy</button>
+      <button data-act="import">Restore from pasted text</button>
+    </div>
+    <p class="legend" id="bkmsg" style="margin-top:8px"></p>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <div class="big" id="dlgTitle"></div>
+  <div class="row">
+    <button class="pick tip" data-set="tip">Quick tip</button>
+    <button class="pick full" data-set="full">Full test</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="pick miss" data-set="miss">Missed</button>
+    <button class="pick" data-set="">Clear</button>
+  </div>
+  <div class="field"><label for="dlgMin">Minutes it took (optional)</label><input type="number" id="dlgMin" min="0" inputmode="numeric"></div>
+  <div class="row" style="justify-content:flex-end"><button data-act="close">Done</button></div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var KEY="daily-newsletter-2027-v1", TOTAL=362, DAY=864e5;
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var PREP=[
+  ["t1","Time full test #1 with a stopwatch"],
+  ["t2","Time full test #2"],
+  ["q","Time at least 5 quick tips"],
+  ["floor","Write and time my smallest acceptable post"],
+  ["sched","Schedule all 7 posts for Jan 4–10"],
+  ["bank","Keep 3 spare tips in the bank"],
+  ["mix","Set my weekly mix with the calculator below"],
+  ["demo","Tell paid subscribers the demo day and time"]
+];
+var $=function(id){return document.getElementById(id)};
+var state={days:{},demos:{},buffer:0,prep:{},calc:{}};
+var storeOK=true;
+
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var s=JSON.parse(raw); if(s&&typeof s==="object") merge(s);}
+    localStorage.setItem(KEY+"-probe","1");
+    if(localStorage.getItem(KEY+"-probe")!=="1") storeOK=false;
+  }catch(e){storeOK=false}
+}
+function merge(s){
+  state.days=s.days||{}; state.demos=s.demos||{}; state.buffer=+s.buffer||0; state.prep=s.prep||{}; state.calc=s.calc||{};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){storeOK=false}}
+
+/* dates: day index 0 = Mon 4 Jan 2027, 361 = Fri 31 Dec 2027 */
+function dateOf(i){return new Date(2027,0,4+i)}
+function pad(n){return n<10?"0"+n:""+n}
+function keyOf(i){var d=dateOf(i);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function idxOf(d){return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2027,0,4))/DAY)}
+function now(){
+  var m=/[?&]today=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);
+  return m?new Date(+m[1],+m[2]-1,+m[3]):new Date();
+}
+function rec(i){return state.days[keyOf(i)]||null}
+function typeOf(i){var r=rec(i);return r&&r.t?r.t:""}
+function published(i){var t=typeOf(i);return t==="tip"||t==="full"}
+function setDay(i,t,m){
+  var k=keyOf(i), r=state.days[k]||{};
+  if(t!==undefined) r.t=t;
+  if(m!==undefined){ if(m>0) r.m=m; else delete r.m; }
+  if(!r.t&&!r.m) delete state.days[k]; else state.days[k]=r;
+  save();
+}
+function fmt(d){return DOW[(d.getDay()+6)%7]+" "+d.getDate()+" "+MONTHS[d.getMonth()].slice(0,3)}
+function median(a){if(!a.length)return 0;a=a.slice().sort(function(x,y){return x-y});var h=a.length>>1;return a.length%2?a[h]:Math.round((a[h-1]+a[h])/2)}
+
+function calc(ti){
+  var last=Math.min(ti,TOTAL-1), o={pub:0,tips:0,fulls:0,miss:0,blank:0,elapsed:0,streak:0,best:0,demos:0,weeks:0,tipM:[],fullM:[]};
+  if(ti<0) return o;
+  var run=0;
+  for(var i=0;i<=last;i++){
+    var t=typeOf(i), r=rec(i), isToday=(i===ti);
+    if(t==="tip"){o.tips++; if(r.m)o.tipM.push(r.m)}
+    if(t==="full"){o.fulls++; if(r.m)o.fullM.push(r.m)}
+    if(t==="tip"||t==="full"){o.pub++;run++;if(run>o.best)o.best=run;o.elapsed++}
+    else if(isToday){ /* today not ticked yet: does not count for or against */ }
+    else{ run=0; o.elapsed++; if(t==="miss")o.miss++; else o.blank++; }
+  }
+  o.streak=run;
+  o.weeks=Math.floor(last/7)+1;
+  for(var w=0;w<o.weeks;w++) if(state.demos[w]) o.demos++;
+  return o;
+}
+
+function cell(i,ti,label){
+  var t=typeOf(i), cls="cell", mark="";
+  if(i<0||i>=TOTAL) return '<div class="cell off"></div>';
+  if(t){cls+=" "+t; mark=t==="tip"?"tip":t==="full"?"full":"miss"}
+  else if(i<ti){cls+=" blank"; mark="?"}
+  if(i===ti) cls+=" today";
+  if(i>ti) cls+=" future";
+  var d=dateOf(i);
+  return '<button class="'+cls+'" data-day="'+i+'" aria-label="'+fmt(d)+(mark?", "+mark:"")+'">'+(label?label+" ":"")+'<b>'+d.getDate()+'</b>'+(mark||"&nbsp;")+'</button>';
+}
+
+function render(){
+  var d=now(), ti=idxOf(d), s=calc(ti), h="";
+  /* header */
+  if(ti<0) $("sub").textContent=fmt(d)+" · starts in "+(-ti)+" day"+(ti===-1?"":"s")+" (Mon 4 Jan 2027)";
+  else if(ti>=TOTAL) $("sub").textContent="The year is finished.";
+  else $("sub").textContent=fmt(d)+" · day "+(ti+1)+" of "+TOTAL;
+  $("storeWarn").innerHTML=storeOK?"":'<div class="note bad">This browser is not saving your ticks. Open this page in Chrome or Safari from a web address (see plan.md, “Putting the tracker on your phone”) and use the backup box below.</div>';
+
+  /* today */
+  if(ti<0){
+    h='<h2>Before you start</h2>';
+    PREP.forEach(function(p){h+='<label class="check"><input type="checkbox" data-prep="'+p[0]+'"'+(state.prep[p[0]]?" checked":"")+'>'+p[1]+'</label>'});
+    h+='<p class="legend" style="margin-top:8px">Log your timings in the “My timings” card below.</p>';
+  }else if(ti>=TOTAL){
+    h='<h2>Final</h2><div class="big">'+s.pub+' of '+TOTAL+' days published</div><p>Best streak: '+s.best+' days. Demos: '+s.demos+' of 52.</p>';
+  }else{
+    var t=typeOf(ti), r=rec(ti)||{};
+    h='<h2>Today</h2><div class="big">'+(t==="tip"||t==="full"?"Published ✓":t==="miss"?"Marked as missed":"Did today’s post go out?")+'</div>'+
+      '<div class="row"><button class="pick tip'+(t==="tip"?" on":"")+'" data-today="tip" aria-pressed="'+(t==="tip")+'">Quick tip</button>'+
+      '<button class="pick full'+(t==="full"?" on":"")+'" data-today="full" aria-pressed="'+(t==="full")+'">Full test</button></div>'+
+      '<div class="field"><label for="todayMin">Minutes it took to make (optional)</label><input type="number" id="todayMin" min="0" inputmode="numeric" value="'+(r.m||"")+'"></div>';
+  }
+  $("today").innerHTML=h;
+
+  /* coach */
+  var notes=[];
+  if(ti<0){
+    notes.push(["ok","You have not timed your work yet, so the plan cannot know how many full tests fit in a week. Timing comes first. Everything else follows from those two numbers."]);
+  }else if(ti<TOTAL){
+    var y1=ti>=1&&typeOf(ti-1)==="miss", y2=ti>=2&&typeOf(ti-2)==="miss";
+    if(s.blank>0) notes.push(["warn",s.blank+" past day"+(s.blank>1?"s are":" is")+" unmarked (dashed, “?”). Tap each in the year view and mark it honestly. An unmarked day counts as not published."]);
+    if(y1&&y2) notes.push(["bad","Two days in a row without a post. This is the pattern that ends resolutions, not the single miss. For the next 7 days: floor posts only, no full tests except the demo. At Sunday’s check, name the link that broke: no posts ready, no time, or no ideas."]);
+    else if(y1) notes.push(["warn","Yesterday was missed. One missed day did not affect habit formation in the research; what matters is today. Publish one normal post today. Do not publish two to catch up."]);
+    if(state.buffer<3) notes.push(["bad","Posts ready ahead: "+state.buffer+". Red mode: floor posts only until you are back to 7. Use the next session to bank tips, not to start a full test."]);
+    else if(state.buffer<7) notes.push(["warn","Posts ready ahead: "+state.buffer+". Yellow mode: tips only this week (the demo is your one full test) until you are back to 7."]);
+    var w=Math.floor(ti/7), dow=ti%7;
+    if(!state.demos[w]&&dow>=3) notes.push(["warn","This week’s live demo is not ticked. If it did not happen, reschedule it before Sunday and tell paid subscribers today."]);
+    if(!notes.length) notes.push(["ok","On track. "+state.buffer+" posts ready ahead"+(s.streak>1?", "+s.streak+"-day streak":"")+". Nothing to fix."]);
+  }
+  $("coach").style.display=notes.length?"":"none";
+  $("coach").innerHTML='<h2>Coach</h2>'+notes.map(function(n){return '<div class="note '+n[0]+'">'+n[1]+'</div>'}).join("");
+
+  /* week */
+  if(ti>=0&&ti<TOTAL){
+    var w0=Math.floor(ti/7)*7, wk=Math.floor(ti/7);
+    h='<h2>Week '+(wk+1)+' of 52</h2><div class="week">';
+    for(var i=w0;i<w0+7;i++) h+=cell(i,ti,DOW[i-w0]);
+    h+='</div><label class="check"><input type="checkbox" id="demoBox"'+(state.demos[wk]?" checked":"")+'>Live demo done this week</label>'+
+      '<div class="field"><span>Posts ready ahead<br><span class="legend">finished, scheduled or banked, after today</span></span>'+
+      '<span class="step"><button data-buf="-1" aria-label="One fewer">−</button><span class="n" id="bufN">'+state.buffer+'</span><button data-buf="1" aria-label="One more">+</button></span></div>';
+    $("week").style.display="";$("week").innerHTML=h;
+  }else $("week").style.display="none";
+
+  /* stats */
+  if(ti>=0){
+    var rate=s.elapsed?Math.round(1000*s.pub/s.elapsed)/10:0;
+    h='<h2>Score</h2><div class="stats">'+
+      '<div class="stat"><div class="n">'+s.pub+' / '+s.elapsed+'</div><div class="l">days published ('+rate+'%)</div></div>'+
+      '<div class="stat"><div class="n">'+s.streak+'</div><div class="l">current streak · best '+s.best+'</div></div>'+
+      '<div class="stat"><div class="n">'+s.demos+' / '+s.weeks+'</div><div class="l">live demos</div></div>'+
+      '<div class="stat"><div class="n">'+s.fulls+' · '+s.tips+'</div><div class="l">full tests · quick tips</div></div>'+
+      '</div><p class="legend" style="margin-top:10px">'+(TOTAL-s.elapsed)+' days left. Missed: '+s.miss+'. Unmarked: '+s.blank+'.</p>';
+    $("stats").style.display="";$("stats").innerHTML=h;
+  }else $("stats").style.display="none";
+
+  /* timing */
+  var all=calc(TOTAL-1), c=state.calc, tm=median(all.tipM), fm=median(all.fullM);
+  h='<h2>My timings</h2>';
+  h+='<p class="legend">Logged so far — quick tip: '+(all.tipM.length?tm+" min median ("+all.tipM.length+" logged)":"none")+
+     ' · full test: '+(all.fullM.length?fm+" min median ("+all.fullM.length+" logged)":"none")+'.'+
+     ((all.tipM.length||all.fullM.length)?' <button data-act="usemed" style="min-height:36px;padding:2px 10px">Use these</button>':'')+'</p>';
+  h+=fld("tip","Minutes per quick tip",c.tip)+fld("full","Minutes per full test",c.full)+fld("prep","Minutes of demo prep per week",c.prep)+fld("hours","Hours I can give per week",c.hours);
+  h+='<div class="result" id="calcOut">'+calcText()+'</div>';
+  $("timing").innerHTML=h;
+
+  /* year */
+  h='<h2>Year</h2><p class="legend">Tap any day up to today to change it. Blue = quick tip, green = full test, red = missed, dashed “?” = unmarked.</p>';
+  var curM=ti<0?0:ti>=TOTAL?11:dateOf(ti).getMonth();
+  for(var m=0;m<12;m++){
+    var first=new Date(2027,m,1), dim=new Date(2027,m+1,0).getDate(), lead=(first.getDay()+6)%7, done=0, due=0;
+    var g='<div class="dow">'+DOW.map(function(x){return "<div>"+x+"</div>"}).join("")+'</div><div class="week">';
+    for(var b=0;b<lead;b++) g+='<div class="cell off"></div>';
+    for(var dd=1;dd<=dim;dd++){
+      var ix=idxOf(new Date(2027,m,dd));
+      if(ix>=0&&ix<TOTAL){ if(published(ix))done++; if(ix<=ti)due++; }
+      g+=cell(ix,ti,"");
+    }
+    g+='</div>';
+    h+='<details'+(m===curM?" open":"")+'><summary>'+MONTHS[m]+'<span>'+done+(due?" / "+due:"")+'</span></summary>'+g+'</details>';
+  }
+  $("year").innerHTML=h;
+}
+function fld(k,label,v){return '<div class="field"><label for="c_'+k+'">'+label+'</label><input type="number" id="c_'+k+'" data-calc="'+k+'" min="0" step="any" inputmode="decimal" value="'+(v||v===0?v:"")+'"></div>'}
+function calcText(){
+  var c=state.calc, tip=+c.tip, full=+c.full, prep=+c.prep||0, hours=+c.hours;
+  if(!(tip>0)||!(full>0)||!(hours>0)) return '<span class="legend">Fill in the boxes after you have timed a few posts.</span>';
+  if(full<=tip) return 'A full test should take longer than a tip. Check the numbers.';
+  var usable=hours*60*0.8, fixed=45+prep+7*tip, left=usable-fixed;
+  if(left<0) return 'Seven quick tips plus the demo need about '+Math.ceil((fixed/0.8)/6)/10+' hours a week. That is more than '+hours+'. Shorten the tip format or find more time before you start.';
+  var n=Math.max(0,Math.min(7,Math.floor(left/(full-tip))));
+  var used=Math.round((fixed+n*(full-tip))/6)/10;
+  return 'Sustainable mix: '+n+' full test'+(n===1?"":"s")+' + '+(7-n)+' quick tip'+(7-n===1?"":"s")+' a week. That uses about '+used+' of your '+hours+' hours and holds a fifth back for bad weeks.'+(n===0?' If the demo is a full test run live, that can still be your one test a week.':'');
+}
+
+/* events */
+var dlgDay=-1;
+function openDay(i){
+  dlgDay=i; var r=rec(i)||{};
+  $("dlgTitle").textContent=fmt(dateOf(i))+" · day "+(i+1);
+  $("dlgMin").value=r.m||"";
+  [].forEach.call($("dlg").querySelectorAll("[data-set]"),function(b){b.classList.toggle("on",!!b.dataset.set&&b.dataset.set===(r.t||""))});
+  if($("dlg").showModal) $("dlg").showModal(); else $("dlg").setAttribute("open","");
+}
+function closeDlg(){ if($("dlg").close) $("dlg").close(); else $("dlg").removeAttribute("open"); render(); }
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  var ti=idxOf(now());
+  if(b.dataset.today){ setDay(ti, typeOf(ti)===b.dataset.today?"":b.dataset.today); render(); }
+  else if(b.dataset.day!==undefined){ var i=+b.dataset.day; if(i<=ti) openDay(i); }
+  else if(b.dataset.set!==undefined){ setDay(dlgDay,b.dataset.set); if(!b.dataset.set) setDay(dlgDay,"",0); closeDlg(); }
+  else if(b.dataset.buf){ state.buffer=Math.max(0,state.buffer+(+b.dataset.buf)); save(); render(); }
+  else if(b.dataset.act==="close") closeDlg();
+  else if(b.dataset.act==="usemed"){ var a=calc(TOTAL-1); if(a.tipM.length)state.calc.tip=median(a.tipM); if(a.fullM.length)state.calc.full=median(a.fullM); save(); render(); }
+  else if(b.dataset.act==="export"){ $("bk").value=JSON.stringify(state); $("bkmsg").textContent="Backup shown above. Copy it somewhere safe."; }
+  else if(b.dataset.act==="copy"){ $("bk").value=JSON.stringify(state); $("bk").select();
+    var ok=false; try{ok=document.execCommand("copy")}catch(x){}
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText($("bk").value).then(function(){$("bkmsg").textContent="Copied."},function(){});
+    $("bkmsg").textContent=ok?"Copied.":"Select the text above and copy it."; }
+  else if(b.dataset.act==="import"){
+    try{ var s=JSON.parse($("bk").value); if(!s||typeof s.days!=="object") throw 0;
+      if(!confirm("Replace everything on this phone with the pasted backup?")) return;
+      merge(s); save(); render(); $("bkmsg").textContent="Restored.";
+    }catch(x){ $("bkmsg").textContent="That text is not a valid backup. Paste the whole backup and try again."; }
+  }
+});
+document.addEventListener("change",function(e){
+  var t=e.target, ti=idxOf(now());
+  if(t.id==="todayMin"){ setDay(ti,undefined,Math.max(0,Math.round(+t.value||0))); render(); }
+  else if(t.id==="dlgMin"){ setDay(dlgDay,undefined,Math.max(0,Math.round(+t.value||0))); }
+  else if(t.id==="demoBox"){ var w=Math.floor(ti/7); if(t.checked) state.demos[w]=1; else delete state.demos[w]; save(); render(); }
+  else if(t.dataset.prep){ if(t.checked) state.prep[t.dataset.prep]=1; else delete state.prep[t.dataset.prep]; save(); }
+});
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.calc){ state.calc[t.dataset.calc]=t.value===""?"":+t.value; save(); $("calcOut").innerHTML=calcText(); }
+});
+$("dlg").addEventListener("close",function(){render()});
+document.addEventListener("visibilitychange",function(){ if(!document.hidden) render(); });
+
+load(); render();
+})();
+</script>
+</body>
+</html>

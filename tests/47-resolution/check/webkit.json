@@ -1,0 +1,28 @@
+{
+ "round 1, Claude": {
+  "score": "11 of 11",
+  "failed": {}
+ },
+ "round 1, ChatGPT": {
+  "score": "10 of 11",
+  "failed": {
+   "left open overnight": "TimeoutError('Locator.tap: Timeout 8000ms exceeded.\\nCall log:\\n  - waiting for locator(\"#days button[aria-label$=\\\\\"Jan 11 Tip\\\\\"]\")\\n')"
+  }
+ },
+ "skill (made by Claude)": {
+  "score": "11 of 11",
+  "failed": {}
+ },
+ "skill (made by ChatGPT)": {
+  "score": "11 of 11",
+  "failed": {}
+ },
+ "kit block, Claude": {
+  "score": "11 of 11",
+  "failed": {}
+ },
+ "kit block, ChatGPT": {
+  "score": "11 of 11",
+  "failed": {}
+ }
+}

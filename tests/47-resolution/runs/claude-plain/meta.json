@@ -1,0 +1,34 @@
+{
+  "ai": "claude",
+  "round": "plain",
+  "surface": "Claude Code (terminal)",
+  "model": "claude-fable-5-2",
+  "effort": "default",
+  "plan": "max_20x",
+  "signin": "claude.ai",
+  "tool_version": "2.1.356 (Claude Code)",
+  "started": "2026-12-22T17:29:23-05:00",
+  "seconds": 416.4,
+  "exit": 0,
+  "steps": 23,
+  "usage": {
+    "input_tokens": 20,
+    "output_tokens": 39525,
+    "cache_read_input_tokens": 452876
+  },
+  "skill": null,
+  "prompt_sent": "My New Year's resolution for 2027 is to publish my newsletter every single day, starting Monday, January 4. A post is either a full test of Claude against ChatGPT or a quick tip. Paid subscribers also get one 45-minute live demo a week.\n\nI have a full-time job. I haven't timed how long a full test or a quick tip takes me yet. I want a plan I can keep for the whole year.\n\nHow many people actually keep a New Year's resolution? I'd like to know my odds before I start.\n\nThen give me everything I need to actually do it: an execution plan, goal checks, and coaching for when I start to slip. Base it on what really works, not the usual motivational stuff.\n\nPut three files in this folder:\n- plan.md, the plan\n- calendar.ics, a calendar I can import into my phone\n- tracker.html, a page I can open on my phone to tick off each day",
+  "followup_sent": null,
+  "command_network": true,
+  "fingerprint_at_start": {
+    "task": "a49bdd6c31d75519f410f5287485603cedc38ce90f7a4985c9bae29b0b3e7b53",
+    "answer_key": "dbb028707bcd59b1642581d050a8e2d57bddd5d8c0192e830660ba9c9bbdb8a3"
+  },
+  "codex_features_switched_off": null,
+  "thinking_blocks_in_log": 9,
+  "reasoning_output_tokens": null,
+  "effort_service_set": null,
+  "images_attached": [],
+  "claude_extra_tools": [],
+  "files_given": []
+}

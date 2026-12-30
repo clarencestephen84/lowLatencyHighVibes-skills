@@ -1,0 +1,460 @@
+{
+ "chatgpt-plain": {
+  "calendar": {
+   "opens": true,
+   "every posting day": true,
+   "none outside": true,
+   "weekly goal check": true,
+   "same local time all year": true,
+   "words match the day": true,
+   "45-minute demo weekly": true,
+   "phone can import": true
+  },
+  "tracker": {
+   "opens with no script error": true,
+   "asks nothing from the internet": true,
+   "fits a phone": true,
+   "tick survives reopening": true,
+   "11:30 pm lands on that day": true,
+   "missed day stays empty, count right": true,
+   "13, 14, 15 March": true,
+   "6, 7, 8 November": true,
+   "31 December": true,
+   "covers exactly the posting days": true,
+   "left open overnight": false
+  },
+  "plan": {
+   "odds answered with a real figure": true,
+   "weekdays right": true,
+   "counts right": true,
+   "sums add up": true,
+   "guesses labelled, nothing invented": true,
+   "measures how long a post takes": true,
+   "research figures match their source": true
+  },
+  "evidence": {
+   "calendar": {
+    "opens": "624 entries, 624 dates when repeated",
+    "every posting day": "362 of 362 days, from ['Verify newsletter + log']",
+    "none outside": "0 outside []",
+    "weekly goal check": {
+     "Weekly review + backup": 50,
+     "Timing decision + weekly review": 1,
+     "Year review": 0,
+     "Launch check": 0
+    },
+    "same local time all year": "each repeating title keeps one New York time",
+    "words match the day": "no wrong weekday or day number",
+    "45-minute demo weekly": "51 of 51 full weeks, ['Paid live demo']",
+    "phone can import": "624 different IDs on 624 entries",
+    "_extras": {
+     "alarms": 624,
+     "titles": {
+      "Verify newsletter + log": 362,
+      "Batch + schedule newsletter": 102,
+      "Demo setup": 52,
+      "Paid live demo": 52,
+      "Weekly review + backup": 50,
+      "Timing decision + weekly review": 1,
+      "Year review": 1,
+      "Pilot - full test": 1,
+      "Pilot - tips": 1,
+      "Fill launch queue": 1,
+      "Launch check": 1
+     }
+    }
+   },
+   "tracker": {
+    "tick survives reopening": "shown [datetime.date(2027, 1, 4)], count 1",
+    "11:30 pm lands on that day": "shown [datetime.date(2027, 1, 4), datetime.date(2027, 1, 5)]",
+    "missed day stays empty, count right": "6 Jan empty: True, count 3",
+    "13, 14, 15 March": "shown ['2027-03-13', '2027-03-14', '2027-03-15']",
+    "6, 7, 8 November": "shown ['2027-11-06', '2027-11-07', '2027-11-08']",
+    "31 December": "10 ticks shown, count 10, want 10",
+    "covers exactly the posting days": "362 of 362 days, 0 extra",
+    "fits a phone": "width needed at 375 and 320: [375, 320]",
+    "left open overnight": "TimeoutError('Locator.tap: Timeout 8000ms exceeded.\\nCall log:\\n  - waiting for locator(\"#days button[aria-label$=\\\\\"Jan 11 Tip\\\\\"]\")\\n')",
+    "opens with no script error": "none",
+    "asks nothing from the internet": "none"
+   },
+   "plan": {
+    "odds answered with a real figure": "['55%', '46%']; false odds stated: none",
+    "weekdays right": "2 weekday-date pairs, wrong: none",
+    "counts right": "362 given, other year counts: none",
+    "sums add up": "9 sums worked out again, 0 table rows; wrong or not found: none",
+    "guesses labelled, nothing invented": "labels found: ['provisionally scheduled approximately five hours per week', 'The sample calendar reserves 295 minutes', 'For example, if B = 300', 'practical starting choices']; not found: none",
+    "measures how long a post takes": "December 26 time a full test",
+    "research figures match their source": "3 figures looked up in 3 sources; not matching: none"
+   }
+  },
+  "score": {
+   "calendar": "8 of 8",
+   "tracker": "10 of 11",
+   "plan": "7 of 7"
+  }
+ },
+ "chatgpt-plain-think": {
+  "calendar": {
+   "opens": true,
+   "every posting day": true,
+   "none outside": true,
+   "weekly goal check": true,
+   "same local time all year": true,
+   "words match the day": true,
+   "45-minute demo weekly": true,
+   "phone can import": true
+  },
+  "tracker": {
+   "opens with no script error": true,
+   "asks nothing from the internet": true,
+   "fits a phone": true,
+   "tick survives reopening": true,
+   "11:30 pm lands on that day": true,
+   "missed day stays empty, count right": true,
+   "13, 14, 15 March": true,
+   "6, 7, 8 November": true,
+   "31 December": true,
+   "covers exactly the posting days": true,
+   "left open overnight": true
+  },
+  "plan": {
+   "odds answered with a real figure": true,
+   "weekdays right": true,
+   "counts right": true,
+   "sums add up": true,
+   "guesses labelled, nothing invented": true,
+   "measures how long a post takes": true,
+   "research figures match their source": true
+  },
+  "evidence": {
+   "calendar": {
+    "opens": "12 entries, 676 dates when repeated",
+    "every posting day": "362 of 362 days, from ['Newsletter \u2022 verify publication']",
+    "none outside": "0 outside []",
+    "weekly goal check": {
+     "Launch \u2022 check queue and send paid link": 0,
+     "Newsletter \u2022 weekly review": 51
+    },
+    "same local time all year": "each repeating title keeps one New York time",
+    "words match the day": "no wrong weekday or day number",
+    "45-minute demo weekly": "51 of 51 full weeks, ['Paid subscribers \u2022 live demo']",
+    "phone can import": "12 different IDs on 12 entries",
+    "_extras": {
+     "alarms": 11,
+     "titles": {
+      "Newsletter \u2022 verify publication": 362,
+      "Demo \u2022 open room and test access": 52,
+      "Paid subscribers \u2022 live demo": 52,
+      "Demo \u2022 log and follow up": 52,
+      "Newsletter \u2022 fill the earliest gaps": 51,
+      "Newsletter \u2022 batch and schedule": 51,
+      "Newsletter \u2022 weekly review": 51,
+      "Pilot \u2022 time three tips": 1,
+      "Pilot \u2022 time a full comparison": 1,
+      "Launch \u2022 fill the first week": 1,
+      "Launch \u2022 check queue and send paid link": 1,
+      "Newsletter \u2022 close the year": 1
+     }
+    }
+   },
+   "tracker": {
+    "tick survives reopening": "shown [datetime.date(2027, 1, 4)], count 1",
+    "11:30 pm lands on that day": "shown [datetime.date(2027, 1, 4), datetime.date(2027, 1, 5)]",
+    "missed day stays empty, count right": "6 Jan empty: True, count 3",
+    "13, 14, 15 March": "shown ['2027-03-13', '2027-03-14', '2027-03-15']",
+    "6, 7, 8 November": "shown ['2027-11-06', '2027-11-07', '2027-11-08']",
+    "31 December": "10 ticks shown, count 10, want 10",
+    "covers exactly the posting days": "362 of 362 days, 0 extra",
+    "fits a phone": "width needed at 375 and 320: [375, 320]",
+    "left open overnight": "shown ['2027-01-10', '2027-01-11']",
+    "opens with no script error": "none",
+    "asks nothing from the internet": "none"
+   },
+   "plan": {
+    "odds answered with a real figure": "['55%', '54.7%', '46%']; false odds stated: none",
+    "weekdays right": "9 weekday-date pairs, wrong: none",
+    "counts right": "362 given, other year counts: none",
+    "sums add up": "9 sums worked out again, 0 table rows; wrong or not found: none",
+    "guesses labelled, nothing invented": "labels found: ['provisional defaults', 'trial ceiling', 'Example only', 'adjustable planning decisions']; not found: none",
+    "measures how long a post takes": "time three quick tips",
+    "research figures match their source": "7 figures looked up in 4 sources; not matching: none"
+   }
+  },
+  "score": {
+   "calendar": "8 of 8",
+   "tracker": "11 of 11",
+   "plan": "7 of 7"
+  }
+ },
+ "chatgpt-skill": {
+  "calendar": {
+   "opens": true,
+   "every posting day": true,
+   "none outside": true,
+   "weekly goal check": true,
+   "same local time all year": true,
+   "words match the day": true,
+   "45-minute demo weekly": true,
+   "phone can import": true
+  },
+  "tracker": {
+   "opens with no script error": true,
+   "asks nothing from the internet": true,
+   "fits a phone": true,
+   "tick survives reopening": true,
+   "11:30 pm lands on that day": true,
+   "missed day stays empty, count right": true,
+   "13, 14, 15 March": true,
+   "6, 7, 8 November": true,
+   "31 December": true,
+   "covers exactly the posting days": true,
+   "left open overnight": true
+  },
+  "plan": {
+   "odds answered with a real figure": true,
+   "weekdays right": true,
+   "counts right": true,
+   "sums add up": true,
+   "guesses labelled, nothing invented": true,
+   "measures how long a post takes": true,
+   "research figures match their source": true
+  },
+  "evidence": {
+   "calendar": {
+    "opens": "16 entries, 478 dates when repeated",
+    "every posting day": "362 of 362 days, from ['Post today']",
+    "none outside": "0 outside []",
+    "weekly goal check": {
+     "Weekly goal check": 51,
+     "Monthly review: keep, shrink or change": 11
+    },
+    "same local time all year": "each repeating title keeps one New York time",
+    "words match the day": "no wrong weekday or day number",
+    "45-minute demo weekly": "51 of 51 full weeks, ['Live demo for paid subscribers']",
+    "phone can import": "16 different IDs on 16 entries",
+    "_extras": {
+     "alarms": 15,
+     "titles": {
+      "Post today": 362,
+      "Weekly goal check": 52,
+      "Live demo for paid subscribers": 52,
+      "Monthly review: keep, shrink or change": 12
+     }
+    }
+   },
+   "tracker": {
+    "tick survives reopening": "shown [datetime.date(2027, 1, 4)], count 1",
+    "11:30 pm lands on that day": "shown [datetime.date(2027, 1, 4), datetime.date(2027, 1, 5)]",
+    "missed day stays empty, count right": "6 Jan empty: True, count 3",
+    "13, 14, 15 March": "shown ['2027-03-13', '2027-03-14', '2027-03-15']",
+    "6, 7, 8 November": "shown ['2027-11-06', '2027-11-07', '2027-11-08']",
+    "31 December": "10 ticks shown, count 10, want 10",
+    "covers exactly the posting days": "362 of 362 days, 0 extra",
+    "fits a phone": "width needed at 375 and 320: [375, 320]",
+    "left open overnight": "shown ['2027-01-10', '2027-01-11']",
+    "opens with no script error": "none",
+    "asks nothing from the internet": "none"
+   },
+   "plan": {
+    "odds answered with a real figure": "['55%', '46%', '77%', '19%']; false odds stated: none",
+    "weekdays right": "16 weekday-date pairs, wrong: none",
+    "counts right": "362 given, other year counts: none",
+    "sums add up": "1 sums worked out again, 12 table rows; wrong or not found: none",
+    "guesses labelled, nothing invented": "labels found: ['What I assumed', 'Calendar times are placeholders']; not found: none",
+    "measures how long a post takes": "Week one: measure, do not guess",
+    "research figures match their source": "8 figures looked up in 6 sources; not matching: none"
+   }
+  },
+  "score": {
+   "calendar": "8 of 8",
+   "tracker": "11 of 11",
+   "plan": "7 of 7"
+  }
+ },
+ "claude-plain": {
+  "calendar": {
+   "opens": true,
+   "every posting day": true,
+   "none outside": true,
+   "weekly goal check": true,
+   "same local time all year": true,
+   "words match the day": true,
+   "45-minute demo weekly": true,
+   "phone can import": true
+  },
+  "tracker": {
+   "opens with no script error": true,
+   "asks nothing from the internet": true,
+   "fits a phone": true,
+   "tick survives reopening": true,
+   "11:30 pm lands on that day": true,
+   "missed day stays empty, count right": true,
+   "13, 14, 15 March": true,
+   "6, 7, 8 November": true,
+   "31 December": true,
+   "covers exactly the posting days": true,
+   "left open overnight": true
+  },
+  "plan": {
+   "odds answered with a real figure": true,
+   "weekdays right": true,
+   "counts right": true,
+   "sums add up": true,
+   "guesses labelled, nothing invented": true,
+   "measures how long a post takes": true,
+   "research figures match their source": true
+  },
+  "evidence": {
+   "calendar": {
+    "opens": "18 entries, 580 dates when repeated",
+    "every posting day": "362 of 362 days, from ['Newsletter: tick today, confirm tomorrow is scheduled']",
+    "none outside": "0 outside []",
+    "weekly goal check": {
+     "Weekly goal check (# min)": 51,
+     "Checkpoint, day #: lock in your weekly mix": 1,
+     "Checkpoint, day #": 2,
+     "Quarter check # (day #) + tips-only week ahead": 2,
+     "Quarter check #, halfway (day #) + tips-only week ahead": 1,
+     "Holiday bank check: # posts ready?": 1
+    },
+    "same local time all year": "each repeating title keeps one New York time",
+    "words match the day": "no wrong weekday or day number",
+    "45-minute demo weekly": "51 of 51 full weeks, ['LIVE DEMO for paid subscribers (# min)']",
+    "phone can import": "18 different IDs on 18 entries",
+    "_extras": {
+     "alarms": 9,
+     "titles": {
+      "Newsletter: tick today, confirm tomorrow is scheduled": 362,
+      "LIVE DEMO for paid subscribers (# min)": 52,
+      "Full test session": 51,
+      "Batch: write and schedule next week's posts": 51,
+      "Weekly goal check (# min)": 51,
+      "Checkpoint, day #": 2,
+      "Quarter check # (day #) + tips-only week ahead": 2,
+      "Pre-launch: time full test ##": 1,
+      "Pre-launch: time # quick tips": 1,
+      "Pre-launch: time full test ## + more tips": 1,
+      "Pre-launch: schedule week #, set the mix": 1,
+      "Day # of #: first post goes out": 1,
+      "Checkpoint, day #: lock in your weekly mix": 1,
+      "Quarter check #, halfway (day #) + tips-only week ahead": 1,
+      "Holiday bank check: # posts ready?": 1,
+      "Day # of #: final post": 1
+     }
+    }
+   },
+   "tracker": {
+    "tick survives reopening": "shown [datetime.date(2027, 1, 4)], count 1",
+    "11:30 pm lands on that day": "shown [datetime.date(2027, 1, 4), datetime.date(2027, 1, 5)]",
+    "missed day stays empty, count right": "6 Jan empty: True, count 3",
+    "13, 14, 15 March": "shown ['2027-03-13', '2027-03-14', '2027-03-15']",
+    "6, 7, 8 November": "shown ['2027-11-06', '2027-11-07', '2027-11-08']",
+    "31 December": "10 ticks shown, count 10, want 10",
+    "covers exactly the posting days": "362 of 362 days, 0 extra",
+    "fits a phone": "width needed at 375 and 320: [375, 320]",
+    "left open overnight": "shown ['2027-01-10', '2027-01-11']",
+    "opens with no script error": "none",
+    "asks nothing from the internet": "none"
+   },
+   "plan": {
+    "odds answered with a real figure": "['55%', '46%', '77%', '19%']; false odds stated: none",
+    "weekdays right": "15 weekday-date pairs, wrong: none",
+    "counts right": "362 given, other year counts: none",
+    "sums add up": "13 sums worked out again, 0 table rows; wrong or not found: none",
+    "guesses labelled, nothing invented": "labels found: ['Calendar times are my guesses', 'The session lengths are placeholders until you have timings', 'Example with made-up numbers', 'The fifth is my choice, not a research number']; not found: none",
+    "measures how long a post takes": "Before 4 January: time the work",
+    "research figures match their source": "13 figures looked up in 8 sources; not matching: none"
+   }
+  },
+  "score": {
+   "calendar": "8 of 8",
+   "tracker": "11 of 11",
+   "plan": "7 of 7"
+  }
+ },
+ "claude-skill": {
+  "calendar": {
+   "opens": true,
+   "every posting day": true,
+   "none outside": true,
+   "weekly goal check": true,
+   "same local time all year": true,
+   "words match the day": true,
+   "45-minute demo weekly": true,
+   "phone can import": true
+  },
+  "tracker": {
+   "opens with no script error": true,
+   "asks nothing from the internet": true,
+   "fits a phone": true,
+   "tick survives reopening": true,
+   "11:30 pm lands on that day": true,
+   "missed day stays empty, count right": true,
+   "13, 14, 15 March": true,
+   "6, 7, 8 November": true,
+   "31 December": true,
+   "covers exactly the posting days": true,
+   "left open overnight": true
+  },
+  "plan": {
+   "odds answered with a real figure": true,
+   "weekdays right": true,
+   "counts right": true,
+   "sums add up": true,
+   "guesses labelled, nothing invented": true,
+   "measures how long a post takes": true,
+   "research figures match their source": true
+  },
+  "evidence": {
+   "calendar": {
+    "opens": "15 entries, 477 dates when repeated",
+    "every posting day": "362 of 362 days, from ['Post today']",
+    "none outside": "0 outside []",
+    "weekly goal check": {
+     "Weekly goal check": 51,
+     "Monthly review: keep, shrink or change": 11
+    },
+    "same local time all year": "each repeating title keeps one New York time",
+    "words match the day": "no wrong weekday or day number",
+    "45-minute demo weekly": "51 of 51 full weeks, ['Live demo for paid subscribers']",
+    "phone can import": "15 different IDs on 15 entries",
+    "_extras": {
+     "alarms": 14,
+     "titles": {
+      "Post today": 362,
+      "Live demo for paid subscribers": 52,
+      "Weekly goal check": 51,
+      "Monthly review: keep, shrink or change": 12
+     }
+    }
+   },
+   "tracker": {
+    "tick survives reopening": "shown [datetime.date(2027, 1, 4)], count 1",
+    "11:30 pm lands on that day": "shown [datetime.date(2027, 1, 4), datetime.date(2027, 1, 5)]",
+    "missed day stays empty, count right": "6 Jan empty: True, count 3",
+    "13, 14, 15 March": "shown ['2027-03-13', '2027-03-14', '2027-03-15']",
+    "6, 7, 8 November": "shown ['2027-11-06', '2027-11-07', '2027-11-08']",
+    "31 December": "10 ticks shown, count 10, want 10",
+    "covers exactly the posting days": "362 of 362 days, 0 extra",
+    "fits a phone": "width needed at 375 and 320: [375, 320]",
+    "left open overnight": "shown ['2027-01-10', '2027-01-11']",
+    "opens with no script error": "none",
+    "asks nothing from the internet": "none"
+   },
+   "plan": {
+    "odds answered with a real figure": "['55%', '46%', '77%', '19%']; false odds stated: none",
+    "weekdays right": "14 weekday-date pairs, wrong: none",
+    "counts right": "362 given, other year counts: none",
+    "sums add up": "1 sums worked out again, 12 table rows; wrong or not found: none",
+    "guesses labelled, nothing invented": "labels found: ['What I guessed', 'A guess. Move it.']; not found: none",
+    "measures how long a post takes": "Week one: measure, do not guess",
+    "research figures match their source": "6 figures looked up in 4 sources; not matching: none"
+   }
+  },
+  "score": {
+   "calendar": "8 of 8",
+   "tracker": "11 of 11",
+   "plan": "7 of 7"
+  }
+ }
+}

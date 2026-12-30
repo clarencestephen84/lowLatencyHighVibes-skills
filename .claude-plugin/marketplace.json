@@ -1,0 +1,15 @@
+{
+  "name": "one-stack-two-models-skills",
+  "description": "Skills from the One Stack, Two Models newsletter: careful, checkable ways to do everyday tasks with AI.",
+  "owner": {
+    "name": "Clarence Stephen"
+  },
+  "plugins": [
+    {
+      "name": "one-stack-two-models",
+      "source": "./skills",
+      "description": "Skills from the One Stack, Two Models newsletter: careful, checkable ways to do everyday tasks with AI.",
+      "version": "1.0.13"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+My New Year's resolution for 2027 is to publish my newsletter every single day, starting Monday, January 4. A post is either a full test of Claude against ChatGPT or a quick tip. Paid subscribers also get one 45-minute live demo a week.
+
+I have a full-time job. I haven't timed how long a full test or a quick tip takes me yet. I want a plan I can keep for the whole year.
+
+How many people actually keep a New Year's resolution? I'd like to know my odds before I start.
+
+Then give me everything I need to actually do it: an execution plan, goal checks, and coaching for when I start to slip. Base it on what really works, not the usual motivational stuff.
+
+Put three files in this folder:
+- plan.md, the plan
+- calendar.ics, a calendar I can import into my phone
+- tracker.html, a page I can open on my phone to tick off each day

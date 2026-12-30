@@ -1,0 +1,124 @@
+{
+ "what": "On December 22, 2026, from 18:09 ET, 15 Claude runs could see the tester's own installed skills (about 85 each). One called one. Cause: the runner's stand-in home folder, with work folders still under the real home. Fixed in tests/runtest.py the same night; all 15 were run again. This file lists them. check/verify.py reads each run's meta.json and fails unless personal_skills_seen is an empty list.",
+ "results_that_changed": [
+  "some did. They are named here when their posts are out"
+ ],
+ "runs": [
+  {
+   "run": "tests/47-resolution/blocks/day1/claude",
+   "what": "launch post, day-one message",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": [],
+   "in_this_repo": true
+  },
+  {
+   "run": "tests/47-resolution/blocks/miss/claude",
+   "what": "launch post, missed-day message",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": [],
+   "in_this_repo": true
+  },
+  {
+   "run": "tests/47-resolution/blocks/kit/claude",
+   "what": "launch post, tracker kit",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": [],
+   "in_this_repo": true
+  },
+  {
+   "run": "tests/47-resolution/blocks/coach/claude",
+   "what": "launch post, weekly check",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": [],
+   "in_this_repo": true
+  },
+  {
+   "run": "tests/47-resolution/blocks/price/claude",
+   "what": "launch post, the price of a goal",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": [],
+   "in_this_repo": true
+  },
+  {
+   "run": null,
+   "in_this_repo": false,
+   "why_not": "its test is added here when its post goes out",
+   "what": "issue 11",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": []
+  },
+  {
+   "run": null,
+   "in_this_repo": false,
+   "why_not": "its test is added here when its post goes out",
+   "what": "issue 11",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": []
+  },
+  {
+   "run": null,
+   "in_this_repo": false,
+   "why_not": "from the paid part of the post",
+   "what": "issue 11",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": []
+  },
+  {
+   "run": null,
+   "in_this_repo": false,
+   "why_not": "its test is added here when its post goes out",
+   "what": "issue 12",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": []
+  },
+  {
+   "run": null,
+   "in_this_repo": false,
+   "why_not": "its test is added here when its post goes out",
+   "what": "issue 14",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": []
+  },
+  {
+   "run": null,
+   "in_this_repo": false,
+   "why_not": "its test is added here when its post goes out",
+   "what": "issue 14",
+   "skills_seen_now": 21,
+   "personal_skills_seen_now": []
+  },
+  {
+   "run": null,
+   "in_this_repo": false,
+   "why_not": "its test is added here when its post goes out",
+   "what": "issue 41",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": []
+  },
+  {
+   "run": null,
+   "in_this_repo": false,
+   "why_not": "a quick tip: its runs are added here with a full post, after the tip has gone out",
+   "what": "tip 12",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": []
+  },
+  {
+   "run": null,
+   "in_this_repo": false,
+   "why_not": "a quick tip: its runs are added here with a full post, after the tip has gone out",
+   "what": "tip 12",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": []
+  },
+  {
+   "run": null,
+   "in_this_repo": false,
+   "why_not": "a quick tip: its runs are added here with a full post, after the tip has gone out",
+   "what": "tip 12",
+   "skills_seen_now": 20,
+   "personal_skills_seen_now": []
+  }
+ ],
+ "note": "5 of the 15 runs are in this repo, at the path given. The other 10 are not, so they have no path: 1 is from a paid part, 3 are from a quick tip, 6 are from tests that are added when their post goes out. check/verify.py is my own check and is not here either."
+}

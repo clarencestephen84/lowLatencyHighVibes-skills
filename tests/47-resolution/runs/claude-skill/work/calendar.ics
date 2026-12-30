@@ -1,0 +1,207 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//resolution-kit//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:My resolution
+BEGIN:VEVENT
+UID:68441d28-b311-585c-833b-eec416df5a13@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+TRANSP:TRANSPARENT
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU;UNTIL=20271231
+SUMMARY:Post today
+DESCRIPTION:Publish one newsletter post every day\, a full test of Claude
+  against ChatGPT or a quick tip\, from January 4 to December 31\, 2027\n
+ Bad day: Publish one quick tip\, the shortest one that is still true and
+  useful. Tap Minimum for a tip and Done for a full test
+END:VEVENT
+BEGIN:VEVENT
+UID:a9e332f4-9c04-57f9-83b0-1abdad29e23c@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270110T180000
+DTEND:20270110T181000
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20271231T235959
+SUMMARY:Weekly goal check
+DESCRIPTION:Open the tracker\, tap Copy my week\, paste it to your AI and
+  say: weekly goal check.\nThe day and time are a guess. Move this to sui
+ t you.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Weekly goal check
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:df41c3e9-97c8-5010-bce0-4ead1a146d99@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270131T181000
+DTEND:20270131T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0fb938ae-3274-537f-b8ab-30ebecae27f1@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270228T181000
+DTEND:20270228T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9d59d626-517e-5bc4-ad4b-0d4f41d74b27@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270331T181000
+DTEND:20270331T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f3853c00-d941-5b6a-8f2e-4423f7492b54@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270430T181000
+DTEND:20270430T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:90e8cff7-4e37-5db2-9944-62c115f91395@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270531T181000
+DTEND:20270531T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:23da17e1-1887-5f78-af52-8ae269f141fd@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270630T181000
+DTEND:20270630T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ccc61585-5d25-54a5-a21f-e34bf8cba53a@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270731T181000
+DTEND:20270731T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2f8134ba-9cd3-5f69-9725-d1fc312063c4@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270831T181000
+DTEND:20270831T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9151b04e-1a17-53e8-a368-08d0a1c3fd92@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270930T181000
+DTEND:20270930T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fb8ad0d4-9b1b-5721-be69-e3425e2f81a2@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20271031T181000
+DTEND:20271031T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0636f9a7-38bc-53f8-afa1-b48eb43acd85@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20271130T181000
+DTEND:20271130T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e4cf7932-f5da-5c35-8b23-f32de4f00467@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20271231T181000
+DTEND:20271231T182500
+SUMMARY:Monthly review: keep\, shrink or change
+DESCRIPTION:Read the plan once. Decide one thing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly review: keep\, shrink or change
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f9e72342-20aa-5fef-9c3a-06e2721fa69a@resolution-kit
+DTSTAMP:20261222T222948Z
+DTSTART:20270107T190000
+DTEND:20270107T194500
+RRULE:FREQ=WEEKLY;BYDAY=TH;UNTIL=20271231T235959
+SUMMARY:Live demo for paid subscribers
+DESCRIPTION:One 45-minute live demo a week. Publish that day's post befor
+ e the demo starts.\nThe day and time are a guess. Move this to suit you.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Live demo for paid subscribers
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

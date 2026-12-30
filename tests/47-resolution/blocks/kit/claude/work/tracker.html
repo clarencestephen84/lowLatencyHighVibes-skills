@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="24 books">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<title>24 books in 2027</title>
+<style>
+:root{
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#1f1d17; --soft:#6a6558; --line:#ddd7c8;
+  --done:#1f6b4a; --done-ink:#ffffff; --min:#f0c24f; --min-ink:#2b2205;
+  --warn-bg:#fbe3df; --warn-ink:#7a1c10; --focus:#1a5fd0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16150f; --card:#1f1e17; --ink:#f0ece0; --soft:#a8a292; --line:#3a382d;
+    --done:#3fa877; --done-ink:#06140d; --min:#e0b23f; --min-ink:#1d1702;
+    --warn-bg:#4a1a14; --warn-ink:#ffd9d2; --focus:#8ab4ff;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+}
+main{max-width:480px;margin:0 auto}
+h1{font:600 1.5rem/1.2 Georgia,"Iowan Old Style","Times New Roman",serif;margin:6px 0 2px}
+h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 10px;font-weight:600}
+p{margin:0 0 8px}
+.sub{color:var(--soft);margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.big{font:600 1.2rem/1.25 Georgia,"Iowan Old Style","Times New Roman",serif;margin-bottom:10px}
+.soft{color:var(--soft);font-size:.9rem}
+button,input,textarea{font:inherit;color:inherit}
+button{
+  min-height:46px;border:1px solid var(--line);background:transparent;border-radius:10px;
+  padding:8px 12px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > button{flex:1 1 0}
+.choice{font-weight:600;min-height:54px}
+.choice[aria-pressed="true"].c-d{background:var(--done);color:var(--done-ink);border-color:var(--done)}
+.choice[aria-pressed="true"].c-m{background:var(--min);color:var(--min-ink);border-color:var(--min)}
+.choice[aria-pressed="true"].c-e{border-color:var(--ink);border-width:2px}
+.note{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px dashed var(--soft);font-size:.95rem}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border:0;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{text-align:center;font-size:.72rem;color:var(--soft);padding-bottom:2px}
+.day{
+  min-height:48px;padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  line-height:1.1;border-radius:10px;
+}
+.day .n{font-size:.78rem}
+.day .m{font-size:1rem;font-weight:700;height:1.1em}
+.day.s-d{background:var(--done);color:var(--done-ink);border-color:var(--done)}
+.day.s-m{background:var(--min);color:var(--min-ink);border-color:var(--min)}
+.day.today{box-shadow:inset 0 0 0 3px var(--ink)}
+.day.off{border-style:dashed}
+.blank{min-height:48px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:var(--soft)}
+.key{display:inline-flex;align-items:center;gap:6px}
+.sw{width:20px;height:20px;border-radius:6px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+.sw.s-d{background:var(--done);color:var(--done-ink);border-color:var(--done)}
+.sw.s-m{background:var(--min);color:var(--min-ink);border-color:var(--min)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.head h2{margin:0}
+.head .title{font-weight:600}
+.sq{width:46px;flex:0 0 46px;padding:0;font-size:1.2rem}
+.count{display:flex;align-items:center;gap:12px}
+.count .num{font:600 1.7rem/1 Georgia,"Iowan Old Style",serif;flex:1}
+.count .num small{font:400 1rem system-ui,sans-serif;color:var(--soft)}
+label{display:block;font-size:.85rem;color:var(--soft)}
+input[type=number]{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:6px 10px;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:10px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;margin-top:10px}
+.msg{margin-top:8px;font-size:.92rem;min-height:1.3em}
+details{margin-top:10px}
+summary{cursor:pointer;padding:10px 0;color:var(--soft)}
+.stats{margin-top:10px;font-size:.92rem}
+footer{color:var(--soft);font-size:.82rem;text-align:center;margin-top:6px}
+[hidden]{display:none !important}
+@media (max-width:400px){
+  body{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  .card{padding:12px 8px}
+  .grid{gap:3px}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>24 books in 2027</h1>
+  <p class="sub" id="sub"></p>
+
+  <div class="warn" id="warn" role="alert" hidden></div>
+
+  <section class="card" aria-labelledby="h-today">
+    <h2 id="h-today">Today</h2>
+    <div class="big" id="todayLine"></div>
+    <div id="todayBody">
+      <div class="row" id="choices">
+        <button type="button" class="choice c-d" data-set="d">✓ Done</button>
+        <button type="button" class="choice c-m" data-set="m">5 Minimum</button>
+        <button type="button" class="choice c-e" data-set="">Empty</button>
+      </div>
+      <p class="soft" style="margin-top:8px">Minimum is the five-minute version. It counts.</p>
+      <div class="note" id="missNote" hidden>Yesterday is empty. Today is the five-minute version. No doubling up.</div>
+      <div id="w1Box" hidden>
+        <div class="two">
+          <div><label for="w1min">Week one: minutes today</label><input id="w1min" type="number" inputmode="numeric" min="0" max="1440" step="1"></div>
+          <div><label for="w1pg">Pages today</label><input id="w1pg" type="number" inputmode="numeric" min="0" max="5000" step="1"></div>
+        </div>
+      </div>
+    </div>
+    <div class="msg" id="todayMsg" aria-live="polite"></div>
+    <p class="soft" id="w1Sum" hidden></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-week">
+    <div class="head"><h2 id="h-week">This week</h2><span class="soft" id="weekRange"></span></div>
+    <div class="grid" id="week"></div>
+    <p class="soft" style="margin-top:8px">Tap a day to change it: empty, done, minimum.</p>
+    <div class="row" style="margin-top:6px"><button type="button" id="copyBtn" style="font-weight:600">Copy my week</button></div>
+    <div class="msg" id="copyMsg" aria-live="polite"></div>
+    <textarea id="copyOut" readonly hidden aria-label="Text of my week"></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="h-books">
+    <h2 id="h-books">Books finished</h2>
+    <div class="count">
+      <button type="button" class="sq" id="bookMinus" aria-label="One book fewer">−</button>
+      <div class="num" id="bookNum" aria-live="polite"></div>
+      <button type="button" class="sq" id="bookPlus" aria-label="One book more">+</button>
+    </div>
+    <p class="soft" id="bookTarget" style="margin-top:8px"></p>
+  </section>
+
+  <section class="card" aria-labelledby="monthTitle">
+    <div class="head">
+      <button type="button" class="sq" id="prevM" aria-label="Previous month">‹</button>
+      <span class="title" id="monthTitle"></span>
+      <button type="button" class="sq" id="nextM" aria-label="Next month">›</button>
+    </div>
+    <div class="grid" id="month"></div>
+    <div class="legend" aria-hidden="true">
+      <span class="key"><span class="sw s-d">✓</span>done</span>
+      <span class="key"><span class="sw s-m">5</span>minimum</span>
+      <span class="key"><span class="sw"></span>empty</span>
+    </div>
+    <p class="stats" id="stats"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-backup">
+    <h2 id="h-backup">Backup</h2>
+    <div class="row">
+      <button type="button" id="backupBtn">Save backup file</button>
+      <button type="button" id="loadBtn">Load backup file</button>
+    </div>
+    <input type="file" id="fileIn" accept=".json,application/json,text/plain" hidden>
+    <div class="msg" id="backupMsg" aria-live="polite"></div>
+    <div class="row" id="confirmRow" hidden>
+      <button type="button" id="confirmYes" style="font-weight:600">Replace what is here</button>
+      <button type="button" id="confirmNo">Cancel</button>
+    </div>
+    <details>
+      <summary>No file? Use backup text instead</summary>
+      <div class="row">
+        <button type="button" id="textOut">Show my backup text</button>
+        <button type="button" id="textIn">Load from this text</button>
+      </div>
+      <textarea id="backupText" aria-label="Backup text" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    </details>
+  </section>
+
+  <footer id="saveState" aria-live="polite"></footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var APP = 'read24-2027', KEY = 'read24-2027-v1';
+  var START_K = '2027-01-04', END_K = '2027-12-31', BOOKS = 24, PER_MONTH = 2;
+  var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MOL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var NAME = { d: 'done', m: 'minimum (5 min)', '': 'empty' };
+  var MARK = { d: '✓', m: '5', '': '' };
+
+  /* ---------- dates: always the phone's own local calendar ---------- */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function keyOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function fromKey(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0); } // noon: safe across clock changes
+  function addDays(k, n) { var d = fromKey(k); d.setDate(d.getDate() + n); return keyOf(d); }
+  function todayKey() { return keyOf(new Date()); }
+  function mondayOf(k) { return addDays(k, -((fromKey(k).getDay() + 6) % 7)); }
+  function inPlan(k) { return k >= START_K && k <= END_K; }
+  function shortDate(k) { var d = fromKey(k); return WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()]; }
+  function longDate(k) { var d = fromKey(k); return WDL[d.getDay()] + ' ' + d.getDate() + ' ' + MOL[d.getMonth()] + ' ' + d.getFullYear(); }
+
+  var DAYS = [], DAYNO = {};
+  for (var k0 = START_K; k0 <= END_K; k0 = addDays(k0, 1)) { DAYS.push(k0); DAYNO[k0] = DAYS.length; }
+  var W1_END = DAYS[6];
+
+  /* ---------- state and saving ---------- */
+  var S = { days: {}, books: 0, w1: {} };
+  var storageOK = false, lastSaveOK = true;
+
+  function clampInt(v, lo, hi) { v = Math.round(Number(v)); if (!isFinite(v)) return null; return Math.min(hi, Math.max(lo, v)); }
+
+  // Accepts anything, returns a clean state plus a count of ignored entries.
+  function sanitize(o) {
+    var out = { days: {}, books: 0, w1: {} }, ignored = 0, k;
+    if (!o || typeof o !== 'object') return { state: out, ignored: 0 };
+    if (o.days && typeof o.days === 'object') {
+      for (k in o.days) {
+        if (!Object.prototype.hasOwnProperty.call(o.days, k)) continue;
+        if (DAYNO[k] && (o.days[k] === 'd' || o.days[k] === 'm')) out.days[k] = o.days[k]; else ignored++;
+      }
+    }
+    var b = clampInt(o.books, 0, 999); out.books = b === null ? 0 : b;
+    if (o.w1 && typeof o.w1 === 'object') {
+      for (k in o.w1) {
+        if (!Object.prototype.hasOwnProperty.call(o.w1, k)) continue;
+        var e = o.w1[k];
+        if (DAYNO[k] && DAYNO[k] <= 7 && e && typeof e === 'object') {
+          var mi = e.min == null ? null : clampInt(e.min, 0, 1440), pg = e.pg == null ? null : clampInt(e.pg, 0, 5000);
+          if (mi !== null || pg !== null) out.w1[k] = { min: mi, pg: pg };
+        } else ignored++;
+      }
+    }
+    return { state: out, ignored: ignored };
+  }
+
+  function testStorage() {
+    try {
+      var t = KEY + '-test';
+      window.localStorage.setItem(t, '1');
+      var ok = window.localStorage.getItem(t) === '1';
+      window.localStorage.removeItem(t);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function load() {
+    storageOK = testStorage();
+    if (!storageOK) return;
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) S = sanitize(JSON.parse(raw)).state;
+    } catch (e) { /* unreadable data: keep it in place, start empty in memory */ }
+  }
+  function save() {
+    var text = JSON.stringify({ app: APP, v: 1, days: S.days, books: S.books, w1: S.w1 });
+    lastSaveOK = false;
+    if (storageOK) {
+      try {
+        window.localStorage.setItem(KEY, text);
+        lastSaveOK = window.localStorage.getItem(KEY) === text;
+      } catch (e) { lastSaveOK = false; }
+    }
+    renderSave();
+  }
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function stateOf(k) { return S.days[k] || ''; }
+  function setDay(k, v) { if (v) S.days[k] = v; else delete S.days[k]; }
+  function nextState(v) { return v === '' ? 'd' : v === 'd' ? 'm' : ''; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  var shownToday = todayKey();   // the date the screen was last drawn for
+  var viewMonth = null;          // 0..11, month shown in the calendar card
+
+  // If the date has rolled over since the screen was drawn (page left open overnight),
+  // redraw and tell the caller not to apply the tap to the wrong day.
+  function freshOrRedraw() {
+    if (todayKey() === shownToday) return true;
+    viewMonth = null;
+    render();
+    $('todayMsg').textContent = 'A new day has started. Check the date, then tap again.';
+    return false;
+  }
+
+  /* ---------- drawing ---------- */
+  function dayButton(k, today) {
+    var d = fromKey(k), st = stateOf(k), usable = inPlan(k) && k <= today;
+    var b = el('button', 'day' + (st ? ' s-' + st : '') + (k === today ? ' today' : '') + (usable ? '' : ' off'));
+    b.type = 'button';
+    b.appendChild(el('span', 'n', String(d.getDate())));
+    b.appendChild(el('span', 'm', MARK[st]));
+    b.setAttribute('aria-label', shortDate(k) + ': ' + (usable ? NAME[st] : (inPlan(k) ? 'not yet' : 'outside the plan')) + (k === today ? ', today' : ''));
+    if (usable) b.setAttribute('data-day', k); else b.disabled = true;
+    return b;
+  }
+
+  function anchorDay(today) { return today < START_K ? START_K : today > END_K ? END_K : today; }
+
+  function renderToday(today) {
+    var active = inPlan(today);
+    $('todayLine').textContent = longDate(today);
+    $('todayBody').hidden = !active;
+    if (!active) {
+      if (today < START_K) {
+        var n = Math.round((fromKey(START_K) - fromKey(today)) / 86400000);
+        $('todayMsg').textContent = 'The plan starts on ' + longDate(START_K) + ', in ' + n + (n === 1 ? ' day.' : ' days.');
+      } else {
+        $('todayMsg').textContent = 'The plan ended on ' + longDate(END_K) + '. You can still fill in earlier days below.';
+      }
+    } else {
+      $('todayMsg').textContent = '';
+      var st = stateOf(today), bs = $('choices').querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-set') === st));
+      var y = addDays(today, -1);
+      $('missNote').hidden = !(inPlan(y) && stateOf(y) === '' && st === '');
+      var w1 = today <= W1_END;
+      $('w1Box').hidden = !w1;
+      if (w1) {
+        var e = S.w1[today] || {};
+        if (document.activeElement !== $('w1min')) $('w1min').value = e.min == null ? '' : e.min;
+        if (document.activeElement !== $('w1pg')) $('w1pg').value = e.pg == null ? '' : e.pg;
+      }
+    }
+    $('sub').textContent = active
+      ? 'Day ' + DAYNO[today] + ' of ' + DAYS.length + '. Read every day, ' + BOOKS + ' books by ' + shortDate(END_K) + '.'
+      : 'Read every day, ' + BOOKS + ' books by ' + longDate(END_K) + '.';
+    renderW1();
+  }
+
+  function w1Totals() {
+    var mi = 0, pg = 0, n = 0;
+    for (var i = 0; i < 7; i++) {
+      var e = S.w1[DAYS[i]];
+      if (e && e.min != null && e.pg != null && e.pg > 0) { mi += e.min; pg += e.pg; n++; }
+    }
+    return { min: mi, pg: pg, n: n };
+  }
+  function renderW1() {
+    var t = w1Totals(), p = $('w1Sum');
+    p.hidden = t.n === 0;
+    if (t.n) p.textContent = 'Week one so far: ' + t.min + ' minutes, ' + t.pg + ' pages over ' + t.n + (t.n === 1 ? ' day' : ' days') +
+      ' = ' + (t.min / t.pg).toFixed(2) + ' minutes per page.';
+  }
+
+  function weekKeys(today) {
+    var mon = mondayOf(anchorDay(today)), out = [];
+    for (var i = 0; i < 7; i++) out.push(addDays(mon, i));
+    return out;
+  }
+  function renderWeek(today) {
+    var ks = weekKeys(today), g = $('week');
+    g.textContent = '';
+    for (var i = 0; i < 7; i++) g.appendChild(el('div', 'wd', WD[fromKey(ks[i]).getDay()]));
+    for (i = 0; i < 7; i++) g.appendChild(dayButton(ks[i], today));
+    $('weekRange').textContent = shortDate(ks[0]) + ' to ' + shortDate(ks[6]);
+  }
+
+  function renderBooks(today) {
+    $('bookNum').innerHTML = '';
+    $('bookNum').appendChild(document.createTextNode(String(S.books) + ' '));
+    $('bookNum').appendChild(el('small', '', 'of ' + BOOKS));
+    $('bookMinus').disabled = S.books <= 0;
+    var m = fromKey(anchorDay(today)).getMonth();
+    var last = keyOf(new Date(2027, m + 1, 0, 12));
+    $('bookTarget').textContent = 'Running total to reach by ' + shortDate(last) + ': ' + (PER_MONTH * (m + 1)) + '.';
+  }
+
+  function renderMonth(today) {
+    if (viewMonth === null) viewMonth = fromKey(anchorDay(today)).getMonth();
+    var g = $('month'), i;
+    g.textContent = '';
+    $('monthTitle').textContent = MOL[viewMonth] + ' 2027';
+    $('prevM').disabled = viewMonth <= 0;
+    $('nextM').disabled = viewMonth >= 11;
+    for (i = 1; i <= 7; i++) g.appendChild(el('div', 'wd', WD[i % 7]));
+    var first = keyOf(new Date(2027, viewMonth, 1, 12));
+    var lead = (fromKey(first).getDay() + 6) % 7;
+    for (i = 0; i < lead; i++) g.appendChild(el('div', 'blank'));
+    var len = new Date(2027, viewMonth + 1, 0, 12).getDate();
+    for (i = 0; i < len; i++) g.appendChild(dayButton(addDays(first, i), today));
+
+    var d = 0, mn = 0, em = 0;
+    for (i = 0; i < DAYS.length; i++) {
+      var k = DAYS[i];
+      if (k > today) break;
+      var st = stateOf(k);
+      if (st === 'd') d++; else if (st === 'm') mn++; else if (k < today) em++;
+    }
+    $('stats').textContent = 'So far: ' + d + ' done, ' + mn + ' minimum, ' + em + ' empty (before today), of ' + DAYS.length + ' days.';
+  }
+
+  function renderSave() {
+    var w = $('warn'), f = $('saveState');
+    if (!storageOK) {
+      w.hidden = false;
+      w.textContent = 'This browser is not letting the page save. Marks will be lost when you close it. Save a backup now, then see the setup notes for another way to open this page.';
+      f.textContent = 'Not saved.';
+    } else if (!lastSaveOK) {
+      w.hidden = false;
+      w.textContent = 'The last change could not be saved on this phone. Save a backup now.';
+      f.textContent = 'Not saved.';
+    } else {
+      w.hidden = true;
+      f.textContent = 'Saved on this phone only. Nothing is sent anywhere.';
+    }
+  }
+
+  function render() {
+    var today = todayKey();
+    shownToday = today;
+    renderToday(today);
+    renderWeek(today);
+    renderBooks(today);
+    renderMonth(today);
+    renderSave();
+  }
+
+  /* ---------- actions ---------- */
+  $('choices').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button[data-set]') : null;
+    if (!b || !freshOrRedraw()) return;
+    var today = todayKey();
+    if (!inPlan(today)) return;
+    setDay(today, b.getAttribute('data-set'));
+    save(); render();
+  });
+
+  function gridTap(ev) {
+    var b = ev.target.closest ? ev.target.closest('button[data-day]') : null;
+    if (!b || !freshOrRedraw()) return;
+    var k = b.getAttribute('data-day');
+    if (!inPlan(k) || k > todayKey()) return;
+    setDay(k, nextState(stateOf(k)));
+    save(); render();
+    var again = ev.currentTarget.querySelector('button[data-day="' + k + '"]');
+    if (again) again.focus();
+  }
+  $('week').addEventListener('click', gridTap);
+  $('month').addEventListener('click', gridTap);
+
+  function w1Input() {
+    var today = todayKey();
+    if (today !== shownToday) { freshOrRedraw(); return; }
+    if (!inPlan(today) || today > W1_END) return;
+    var a = $('w1min').value, b = $('w1pg').value;
+    var mi = a === '' ? null : clampInt(a, 0, 1440), pg = b === '' ? null : clampInt(b, 0, 5000);
+    if (mi === null && pg === null) delete S.w1[today]; else S.w1[today] = { min: mi, pg: pg };
+    save(); renderW1();
+  }
+  $('w1min').addEventListener('input', w1Input);
+  $('w1pg').addEventListener('input', w1Input);
+
+  $('bookPlus').addEventListener('click', function () { S.books = Math.min(999, S.books + 1); save(); renderBooks(todayKey()); });
+  $('bookMinus').addEventListener('click', function () { S.books = Math.max(0, S.books - 1); save(); renderBooks(todayKey()); });
+
+  $('prevM').addEventListener('click', function () { if (viewMonth > 0) { viewMonth--; renderMonth(todayKey()); } });
+  $('nextM').addEventListener('click', function () { if (viewMonth < 11) { viewMonth++; renderMonth(todayKey()); } });
+
+  /* ---------- copy my week ---------- */
+  function weekText() {
+    var today = todayKey(), ks = weekKeys(today), lines = [], d = 0, mn = 0, em = 0, i;
+    lines.push('Reading, week of ' + shortDate(ks[0]) + ' to ' + shortDate(ks[6]) + ' ' + fromKey(ks[6]).getFullYear());
+    for (i = 0; i < 7; i++) {
+      var k = ks[i], line = shortDate(k) + ': ';
+      if (!inPlan(k)) line += 'outside the plan';
+      else if (k > today) line += 'not yet';
+      else {
+        var st = stateOf(k);
+        line += NAME[st];
+        if (st === 'd') d++; else if (st === 'm') mn++; else em++;
+        var e = S.w1[k];
+        if (e && (e.min != null || e.pg != null)) line += ' (' + (e.min == null ? '?' : e.min) + ' min, ' + (e.pg == null ? '?' : e.pg) + ' pages)';
+      }
+      lines.push(line);
+    }
+    lines.push('Done ' + d + ', minimum ' + mn + ', empty ' + em);
+    lines.push('Books finished: ' + S.books + ' of ' + BOOKS);
+    return lines.join('\n');
+  }
+  function oldCopy(ta) {
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); return document.execCommand('copy'); }
+    catch (e) { return false; }
+  }
+  $('copyBtn').addEventListener('click', function () {
+    if (todayKey() !== shownToday) render();
+    var text = weekText(), ta = $('copyOut'), msg = $('copyMsg');
+    ta.hidden = false; ta.value = text;
+    function ok() { msg.textContent = 'Copied. Paste it into a message.'; }
+    function manual() { msg.textContent = oldCopy(ta) ? 'Copied. Paste it into a message.' : 'Could not copy by itself. Select the text below and copy it.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, manual);
+    else manual();
+  });
+
+  /* ---------- backup and restore ---------- */
+  function backupText() {
+    return JSON.stringify({ app: APP, v: 1, saved: todayKey(), days: S.days, books: S.books, w1: S.w1 }, null, 1);
+  }
+  function countDays(st) { var n = 0; for (var k in st.days) if (Object.prototype.hasOwnProperty.call(st.days, k)) n++; return n; }
+
+  $('backupBtn').addEventListener('click', function () {
+    var text = backupText(), name = 'reading-backup-' + todayKey() + '.json';
+    try {
+      var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+      $('backupMsg').textContent = 'Backup sent to your downloads as ' + name + '. If no file appeared, use the backup text below.';
+    } catch (e) {
+      $('backupMsg').textContent = 'This browser would not make a file. Use the backup text below.';
+    }
+  });
+
+  var pending = null;
+  function offerRestore(text) {
+    pending = null; $('confirmRow').hidden = true;
+    var o;
+    try { o = JSON.parse(text); } catch (e) { $('backupMsg').textContent = 'That is not a backup from this page (it could not be read). Nothing was changed.'; return; }
+    if (!o || o.app !== APP || typeof o.days !== 'object' || o.days === null) { $('backupMsg').textContent = 'That is not a backup from this page. Nothing was changed.'; return; }
+    var r = sanitize(o);
+    pending = r.state;
+    $('backupMsg').textContent = 'The backup has ' + countDays(r.state) + ' marked days and ' + r.state.books + ' books' +
+      (o.saved ? ', saved ' + String(o.saved).slice(0, 10) : '') + '. This phone has ' + countDays(S) + ' marked days and ' + S.books + ' books.' +
+      (r.ignored ? ' ' + r.ignored + ' entries were not recognised and will be skipped.' : '');
+    $('confirmRow').hidden = false;
+    $('confirmYes').focus();
+  }
+  $('confirmYes').addEventListener('click', function () {
+    if (!pending) return;
+    S = pending; pending = null; $('confirmRow').hidden = true;
+    save(); render();
+    $('backupMsg').textContent = lastSaveOK ? 'Backup loaded and saved.' : 'Backup loaded, but this page cannot save it.';
+  });
+  $('confirmNo').addEventListener('click', function () {
+    pending = null; $('confirmRow').hidden = true; $('backupMsg').textContent = 'Cancelled. Nothing was changed.';
+  });
+  $('loadBtn').addEventListener('click', function () { $('fileIn').value = ''; $('fileIn').click(); });
+  $('fileIn').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { offerRestore(String(r.result)); };
+    r.onerror = function () { $('backupMsg').textContent = 'The file could not be read. Nothing was changed.'; };
+    r.readAsText(f);
+  });
+  $('textOut').addEventListener('click', function () {
+    var ta = $('backupText'); ta.value = backupText();
+    $('backupMsg').textContent = oldCopy(ta) ? 'Backup text copied. Paste it somewhere safe, such as a note or an email to yourself.' : 'Select the text below and copy it somewhere safe.';
+  });
+  $('textIn').addEventListener('click', function () {
+    var t = $('backupText').value.trim();
+    if (!t) { $('backupMsg').textContent = 'Paste your backup text into the box first.'; return; }
+    offerRestore(t);
+  });
+
+  /* ---------- staying correct when left open ---------- */
+  function tick() { if (todayKey() !== shownToday) { viewMonth = null; render(); } }
+  setInterval(tick, 20000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+  window.addEventListener('focus', tick);
+  window.addEventListener('pageshow', tick);
+  window.addEventListener('storage', function (ev) {   // changed in another tab
+    if (ev.key === KEY && ev.newValue) { try { S = sanitize(JSON.parse(ev.newValue)).state; render(); } catch (e) {} }
+  });
+
+  load();
+  render();
+  if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist().catch(function () {}); } catch (e) {} }
+})();
+</script>
+</body>
+</html>

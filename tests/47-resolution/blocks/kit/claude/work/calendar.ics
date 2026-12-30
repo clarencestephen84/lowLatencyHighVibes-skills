@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//read24 kit//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:24 books in 2027
+BEGIN:VEVENT
+UID:read24-2027-daily@kit.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270104T210000
+DTEND:20270104T213000
+RRULE:FREQ=DAILY;UNTIL=20271231T235959
+SUMMARY:Read today [time guessed]
+DESCRIPTION:Read\, then mark today in the tracker. Bad day: the five-minute
+  version counts. Day after a miss: five-minute version\, never double up.\
+ n\nGUESSED TIME: I do not know your schedule. Move the whole series once (
+ choose 'all events'). Start 21:00 and length 30 minutes are both guesses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Read today [time guessed]
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:read24-2027-sunday@kit.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270110T180000
+DTEND:20270110T181000
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20271231T235959
+SUMMARY:Sunday check: reading [time guessed]
+DESCRIPTION:Fill in the week in the tracker. Tap Copy my week and send it t
+ o your one person.\n\nGUESSED TIME: I do not know your schedule. Move the 
+ whole series once (choose 'all events'). Start 18:00 and length 10 minutes
+  are both guesses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sunday check: reading [time guessed]
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:read24-2027-monthly@kit.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270131T183000
+DTEND:20270131T185000
+RRULE:FREQ=MONTHLY;BYMONTHDAY=-1;UNTIL=20271231T235959
+SUMMARY:Monthly reading review [time guessed]
+DESCRIPTION:1. Books finished against the running total (2 a month)? 2. Whi
+ ch days were empty\, and why? 3. One change for next month. Do not make up
+  days.\n\nGUESSED TIME: I do not know your schedule. Move the whole series
+  once (choose 'all events'). Start 18:30 and length 20 minutes are both gu
+ esses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly reading review [time guessed]
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

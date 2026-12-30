@@ -1,0 +1,218 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Letter//2027 Schedule//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Daily Letter 2027
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:f801781c-63f2-54c5-9ff2-ea8ee97e7c35@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20261226T090000
+DTEND;TZID=America/New_York:20261226T110000
+SUMMARY:Pilot • time three tips
+DESCRIPTION:Pick a reader problem. Time each verified tip from idea through
+  scheduling. Queue Jan 4 onward. Set an honest weekly ceiling and check th
+ e paid room.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pilot • time three tips
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:773cb501-8054-5b62-8d37-f9b091dee624@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20261229T190000
+DTEND;TZID=America/New_York:20261229T203000
+SUMMARY:Pilot • time a full comparison
+DESCRIPTION:Use identical inputs\, decide the rubric first and save both ou
+ tputs. Include editing and scheduling. Log unfinished time if it runs long
+ . Do not count an unfinished test as a sample.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pilot • time a full comparison
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2e7967bf-6ca3-50b3-b39c-da6946507dbe@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20270102T090000
+DTEND;TZID=America/New_York:20270102T110000
+SUMMARY:Launch • fill the first week
+DESCRIPTION:Check capacity in tracker.html. Fill Jan 4–10 in order\, usin
+ g tips as needed. Save two extra verified tips if time permits. Rehearse a
+  failed send.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Launch • fill the first week
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:479e769b-7d55-52e3-a09c-5ef0ecb404ec@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20270103T170000
+DTEND;TZID=America/New_York:20270103T173000
+SUMMARY:Launch • check queue and send paid link
+DESCRIPTION:Check release dates and time zone. Test the link as a member. A
+ nnounce Jan 7 at 7 pm ET and reserve a same-week alternative. Adjust futur
+ e work blocks to measured times.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Launch • check queue and send paid link
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c29f75a4-406c-5328-8387-1d6c8df0ee0c@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20270104T073000
+DTEND;TZID=America/New_York:20270104T073500
+RRULE:FREQ=DAILY;COUNT=362
+SUMMARY:Newsletter • verify publication
+DESCRIPTION:Check the 7:30 ET send in the platform. If missing\, check for 
+ duplicates and send or use a verified tip today. Tick the format in tracke
+ r.html only after release. Check tomorrow.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Newsletter • verify publication
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5b8728b6-10ce-5151-8645-992e96c5fbe4@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20270105T190000
+DTEND;TZID=America/New_York:20270105T200000
+RRULE:FREQ=WEEKLY;COUNT=51
+SUMMARY:Newsletter • fill the earliest gaps
+DESCRIPTION:Check the next seven dates. Schedule tips into the first gaps. 
+ Save a worked example for Thursday. If the week is covered\, start a compa
+ rison only if it fits.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Newsletter • fill the earliest gaps
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d72c1a1e-d10e-55e3-a499-1a09ab77d57e@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20270107T184500
+DTEND;TZID=America/New_York:20270107T190000
+RRULE:FREQ=WEEKLY;COUNT=52
+SUMMARY:Demo • open room and test access
+DESCRIPTION:Check paid link\, sound and screen sharing. Load a saved exampl
+ e and hide private tabs. If blocked\, notify members and move within this 
+ week.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Demo • open room and test access
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:46b608e6-28a3-5770-a468-7cd7511bbcaf@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20270107T190000
+DTEND;TZID=America/New_York:20270107T194500
+RRULE:FREQ=WEEKLY;COUNT=52
+SUMMARY:Paid subscribers • live demo
+DESCRIPTION:5 min question\, 20 min walk-through\, 10 min variation\, 10 mi
+ n Q&A. Use a saved output if a tool fails. Deliver all 45 minutes live.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Paid subscribers • live demo
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3d417a62-80fc-5149-8956-73e0e4d2cc74@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20270107T194500
+DTEND;TZID=America/New_York:20270107T195500
+RRULE:FREQ=WEEKLY;COUNT=52
+SUMMARY:Demo • log and follow up
+DESCRIPTION:Log the actual live date in tracker.html. Send takeaways and sa
+ ve a reader question. If interrupted\, arrange a full replacement this wee
+ k.
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:0b15ee3e-2fa4-5340-a1ac-07ed2134711b@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20270109T090000
+DTEND;TZID=America/New_York:20270109T110000
+RRULE:FREQ=WEEKLY;COUNT=51
+SUMMARY:Newsletter • batch and schedule
+DESCRIPTION:Cover through next Sunday or Dec 31 first. Replenish two spare 
+ tips. Only spend remaining time on a full test if the budget fits. Record 
+ actual minutes.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Newsletter • batch and schedule
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1ae0b989-c265-5533-bd93-17441d051766@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20270110T170000
+DTEND;TZID=America/New_York:20270110T171500
+RRULE:FREQ=WEEKLY;COUNT=51
+SUMMARY:Newsletter • weekly review
+DESCRIPTION:Verify posts and demo\, count queued dates and spares\, record 
+ time and one change. If the demo is still missing\, act today. Confirm nex
+ t paid link. Export tracker. First two weeks: recalculate capacity. Last S
+ unday each month: check four weeks and upcoming conflicts.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Newsletter • weekly review
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d4a881d7-9d4a-577d-bdf3-ba91799227c4@dailyletter.local
+DTSTAMP:20261222T220000Z
+DTSTART;TZID=America/New_York:20271231T170000
+DTEND;TZID=America/New_York:20271231T171500
+SUMMARY:Newsletter • close the year
+DESCRIPTION:Check all five dates this week and the final live demo. Resolve
+  any open delivery today. Compare 362 dates and 52 live weeks separately. 
+ Export the log.
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Newsletter • close the year
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

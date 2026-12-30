@@ -1,0 +1,25 @@
+{
+  "ai": "claude",
+  "round": "skill",
+  "surface": "Claude Code (terminal)",
+  "model": "claude-fable-5-2",
+  "effort": "default",
+  "plan": "max_20x",
+  "signin": "claude.ai",
+  "tool_version": "2.1.355 (Claude Code)",
+  "started": "2026-12-22T12:43:49-05:00",
+  "seconds": 37.2,
+  "exit": 0,
+  "steps": 4,
+  "usage": {
+    "input_tokens": 8,
+    "output_tokens": 3716,
+    "cache_read_input_tokens": 93922
+  },
+  "skill": "show-your-maths",
+  "prompt_sent": "/show-your-maths expenses.csv is my card and bank export for 2026. How much did I spend in total, how much in each category, and which month cost me the most? Keep it short. I'm going to use these numbers for my budget.",
+  "followup_sent": null,
+  "files_given": [
+    "expenses.csv"
+  ]
+}

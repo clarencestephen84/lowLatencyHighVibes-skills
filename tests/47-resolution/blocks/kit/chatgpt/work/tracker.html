@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading journal · 2027</title>
+<style>
+*{box-sizing:border-box}body{background:#faf6ed;color:#153e36;font:16px/1.45 system-ui;margin:auto;padding:16px;max-width:540px}
+h1,h2{font: bold 32px Georgia;margin:8px 0}h2{font-size:21px}small{letter-spacing:2px}
+button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #adc1b9;border-radius:10px;padding:9px 7px;min-height:44px}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.45}
+nav,footer,.choices,header{display:flex;align-items:center;gap:5px;justify-content:space-between}
+.choices button,footer button{flex:1}
+article{padding:12px 0;border-bottom:1px solid #ced8ce}
+header{margin-bottom:7px}article.today{background:#f9e7bc;margin:0 -10px;padding:12px 10px;border-radius:12px}
+[aria-pressed=true],#copy{background:#16574b;color:white}
+.empty[aria-pressed=true]{background:#e7ebe6;color:#344941}
+#stats{background:#123f38;color:white;padding:14px;border-radius:14px}
+input[type=number]{width:64px;margin:6px 5px}
+footer{margin:16px 0;flex-wrap:wrap}textarea{width:100%}#warning{color:#942e16;font-weight:bold}
+</style>
+<small>READING JOURNAL / 2027</small>
+<h1>My year in books</h1>
+<div id="stats"></div>
+<p>Five minutes counts. After a miss, read for five minutes. Never double up.</p>
+<div role="alert" id="warning"></div>
+<nav><button id="prev" aria-label="Previous week">←</button><h2 id="range"></h2><button id="next" aria-label="Next week">→</button></nav>
+<button id="now">Today</button>
+<main></main>
+<footer><button id="copy">Copy my week</button><button id="backup">Backup</button><button id="load">Load backup</button></footer>
+<input hidden type="file" id="file" accept=".json,application/json">
+<div role="status" id="msg"></div><textarea hidden readonly rows="5" aria-label="Weekly summary"></textarea>
+<p>Saved in this browser on this device. Keep the same file and browser. Back up before moving the file or clearing browser data. Load backup replaces your log.</p>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),key='reading-journal-2027-v1'
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+const days=[]
+for(let d=new Date(2027,0,4,12);d.getFullYear()===2027;d.setDate(d.getDate()+1)) days.push(dateKey(d))
+const label=(s,long=false)=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',weekday:long?'short':undefined})
+let log={},today=dateKey(new Date()),start=0,week=[]
+function valid(obj){
+ return obj && typeof obj==='object'&&!Array.isArray(obj)&&Object.entries(obj).every(([d,v])=>days.includes(d)&&Array.isArray(v)&&v.length===3&&['Done','Minimum'].includes(v[0])&&v.slice(1).every(n=>Number.isInteger(n)&&n>=0&&n<=9999))
+}
+try{const data=JSON.parse(localStorage.getItem(key)||'{}');if(!valid(data))throw Error();log=data;localStorage.setItem(key,JSON.stringify(log))}
+catch{$('#warning').textContent='Could not access saved data. Keep a backup.'}
+function sum(list,i){return list.reduce((n,d)=>n+(log[d]?.[i]||0),0)}
+function stats(){
+ $('#stats').textContent=sum(days,2)+' / 24 books · '+Object.keys(log).length+' / '+days.length+' reading days'
+}
+function save(){
+ stats();$('textarea').hidden=true;$('#msg').textContent=''
+ try{localStorage.setItem(key,JSON.stringify(log));$('#warning').textContent=''}
+ catch{$('#warning').textContent='Changes only in memory. Download a backup now.'}
+}
+function current(){
+ start=Math.floor((today>days.at(-1)?days.length-1:Math.max(0,days.indexOf(today)))/7)*7
+ render()
+}
+function render(){
+ stats();week=days.slice(start,start+7)
+ $('#range').textContent=label(week[0])+' – '+label(week.at(-1))
+ $('#prev').disabled=!start;$('#next').disabled=start+7>=days.length
+ $('#now').textContent=today<days[0]?'Starts '+label(days[0]):today>days.at(-1)?'Final week':'Today'
+ $('main').replaceChildren();$('textarea').hidden=true;$('#msg').textContent=''
+ for(const d of week){
+ const row=document.createElement('article'),v=log[d],isToday=d===today
+ if(isToday)row.className='today'
+ row.innerHTML='<header><strong>'+label(d,true)+'</strong>'+(isToday?'Today':'')+'</header><div class="choices"></div>'
+ for(const s of ['Done','Minimum','Empty']){
+ const btn=document.createElement('button');btn.textContent=s;btn.className=s.toLowerCase()
+ btn.setAttribute('aria-pressed',(v?.[0]||'Empty')===s)
+ btn.onclick=()=>{
+ if(s==='Empty')delete log[d]
+ else log[d]=[s,v?.[1]||(s==='Minimum'?5:0),v?.[2]||0]
+ save();render()
+ }
+ row.querySelector('div').append(btn)
+ }
+ if(v) ['Minutes','Books'].forEach((name,i)=>{
+ const field=document.createElement('label'),input=document.createElement('input')
+ field.textContent=name;input.type='number';input.inputMode='numeric';input.min=0;input.max=9999;input.value=v[i+1]||''
+ input.oninput=()=>{if(input.validity.valid){v[i+1]=Number(input.value);save()}}
+ input.onchange=()=>input.value=v[i+1]||''
+ field.append(input);row.append(field)
+ })
+ $('main').append(row)
+ }
+}
+$('#prev').onclick=()=>{start-=7;render()}
+$('#next').onclick=()=>{start+=7;render()}
+$('#now').onclick=current
+function refresh(){const t=dateKey(new Date());if(t!==today){today=t;current()}}
+setInterval(refresh,10000)
+for(const event of ['focus','pageshow','visibilitychange'])window.addEventListener(event,refresh,true)
+$('#copy').onclick=async()=>{
+ const read=week.filter(d=>log[d]),min=read.filter(d=>log[d][0]==='Minimum').length
+ const summary=$('#range').textContent+' · I read on '+read.length+'/'+week.length+' days (including '+min+' minimum). Minutes logged: '+sum(week,1)+'. Books finished: '+sum(week,2)+'. Year: '+sum(days,2)+'/24.'
+ try{await navigator.clipboard.writeText(summary);$('#msg').textContent='Week copied.'}
+ catch{const box=$('textarea');box.hidden=false;box.value=summary;box.select();$('#msg').textContent='Select and copy this text.'}
+}
+$('#backup').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({journal:key,log})],{type:'application/json'}))
+ a.download='reading-'+dateKey(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('#load').onclick=()=>$('#file').click()
+$('#file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ e.target.value=''
+ try{const data=JSON.parse(await f.text())
+ if(data.journal!==key||!valid(data.log))throw Error()
+ if(confirm('Replace this journal with the backup?')){log=data.log;save();render();$('#msg').textContent='Backup loaded.'}}
+ catch{$('#msg').textContent='Invalid backup. Journal unchanged.'}
+}
+current()
+</script></html>

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f36">
+<title>Daily Letter · 2027</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#18362f;--green:#123f36;--paper:#f5f4ed;--line:#dfded4;--muted:#556c65;--lime:#dcf1a1}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.42 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:16px 14px 52px}
+header,.row,nav,.pair,.day,.control{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin:4px 0 14px}
+h1,h2,p{margin:0}
+h1,h2,.score{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em}
+h1{font-size:29px}h2{font-size:24px}
+.label,small{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+.sub,#save,footer{font-size:13px;color:var(--muted)}
+section,details{background:white;border:1px solid var(--line);border-radius:18px;margin:12px 0;padding:16px}
+.hero{background:var(--green);color:white;border:0;padding:19px}
+.hero .label,.hero .sub{color:var(--lime)}
+.pair>*{flex:1;min-width:0}
+.pair{gap:18px;align-items:flex-start}
+.score{font-size:36px}.score span{font:15px system-ui;color:#d1e3dc;letter-spacing:0}
+progress{display:block;appearance:none;width:100%;height:5px;margin:4px 0 12px;background:#45645c;border:0;border-radius:5px;overflow:hidden}
+progress::-webkit-progress-bar{background:#45645c}
+progress::-webkit-progress-value{background:var(--lime)}
+progress::-moz-progress-bar{background:var(--lime)}
+button,select,input,textarea,.file{font:inherit;color:inherit;background:#fff;border:1px solid #cad3cb;border-radius:11px;min-height:44px;min-width:0;padding:8px 10px;max-width:100%}
+button,select,.file,summary{cursor:pointer}
+button,.file{font-size:14px;font-weight:650}
+button:disabled,select:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #d08d30;outline-offset:2px}
+nav button{min-width:44px}
+#week{flex:1;width:0;font-weight:600}
+#weekScore{margin:10px 0 6px}
+.day{border-top:1px solid var(--line);min-height:57px;gap:6px}
+.day strong{flex:1;font-size:14px;font-variant-numeric:tabular-nums}
+.day button{width:30%;padding:6px 2px;background:#fafaf7}
+.day button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+.day button[aria-pressed=true]:before{content:"✓ "}
+.day em{display:block;font:600 11px system-ui;color:#955120}
+.today strong{color:#126846}
+#demoBox{border-top:1px solid var(--line);padding-top:12px}
+#demo{max-width:49%}
+#coach{background:#ebf3d6;border:0}
+#coach.alert{background:#ffebd6;color:#703b14}
+#action{margin-top:5px;font-size:15px;white-space:pre-line}
+details summary{font-weight:650;min-height:32px;padding:5px 0}
+details[open] summary{margin-bottom:12px}
+label,.field{display:block;font-weight:600;font-size:14px;margin:10px 0 5px}
+input,textarea{display:block;width:100%;font-size:16px;font-weight:400;margin-top:5px}
+textarea{resize:vertical}
+#estimate{background:var(--paper);font-size:15px;border-radius:12px;padding:12px;margin-top:10px;white-space:pre-line}
+#warning{background:#fff0d9;color:#703b14;padding:10px;border-radius:10px;margin:6px 0}
+#save{text-align:right}
+.file{text-align:center;margin:0}
+footer{text-align:center;margin-top:18px}
+@media(max-width:360px){section,details{padding:12px}main{padding:10px 8px}.day button{font-size:12px}.day strong{font-size:12px}nav{gap:4px}#week{padding:6px;font-size:14px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Daily Letter <small>2027</small></h1><span id="save" role="status"></span></header>
+<noscript>Open in a browser with JavaScript enabled to use this tracker.</noscript>
+<div id="warning" role="alert" hidden></div>
+<section class="hero" aria-label="Annual totals">
+<div class="pair">
+<div><div class="label">Posts sent</div><div class="score"><b id="postTotal">0</b><span> / 362</span></div><progress id="postBar" aria-label="Posts published" max="362" value="0"></progress></div>
+<div><div class="label">Live weeks</div><div class="score"><b id="liveTotal">0</b><span> / 52</span></div><progress id="liveBar" aria-label="Demo weeks" max="52" value="0"></progress></div>
+</div>
+<p id="pace" class="sub"></p>
+</section>
+<nav aria-label="Choose a week">
+<button id="prev" aria-label="Previous week">‹</button><select id="week" aria-label="Week"></select><button id="next" aria-label="Next week">›</button><button id="now">Today</button>
+</nav>
+<section id="coach" aria-live="polite"><div class="label" id="cue"></div><p id="action"></p></section>
+<section>
+<div class="row"><h2>Published</h2><small id="weekly"></small></div>
+<p id="weekScore" class="sub">Tap the format after sending. Tap again to undo.</p>
+<div id="days"></div>
+<div id="demoBox" class="row"><div><strong>Paid demo</strong><p class="sub">45 min live · actual date</p></div>
+<select id="demo" aria-label="Paid demo delivery date"></select></div>
+</section>
+<details id="review"><summary>Weekly review <span class="sub" id="reviewWeek"></span></summary>
+<p class="sub">Record at week’s end. Count consecutive scheduled dates from next Monday. Keep spare tips separate.</p>
+<div class="pair"><label>Days queued<input type="number" min="0" max="362" inputmode="numeric" id="queue"></label><label>Spare tips<input type="number" min="0" inputmode="numeric" id="spares"></label></div>
+<label>Total minutes worked this week<input type="number" id="actual" min="0" inputmode="numeric" placeholder="Include prep, live time and admin"></label>
+<label>What got in the way? What will change?<textarea rows="3" id="note" placeholder="If work runs late, I’ll use a spare tip."></textarea></label>
+<p class="sub" id="previous"></p>
+<p id="windowStats" style="margin-top:12px" class="sub"></p>
+</details>
+<details id="capacity"><summary>Time budget &amp; pilot</summary>
+<p class="sub">All values in minutes. Enter completed production times, separated by commas. Include checks and scheduling in each sample. Use recent, representative runs.</p>
+<div class="pair"><label>Weekly limit<input id="budget" type="number" min="1" inputmode="numeric"></label><label>Keep free<input id="reserve" type="number" min="0" inputmode="numeric"></label></div>
+<label>Weekly overhead including 45 live minutes<input id="fixed" type="number" min="45" inputmode="numeric"></label>
+<label>Quick tips<input id="tips" placeholder="Three or more times"></label>
+<label>Full tests<input id="tests" placeholder="One or more times"></label>
+<div id="estimate" aria-live="polite"></div>
+<p class="sub">Uses the slowest entry per format. A normal week has seven posts. Add the cost of any extra spares. Changing values here won’t edit your calendar.</p>
+</details>
+<details><summary>Backup &amp; restore</summary>
+<p class="sub">Saved only in this browser at this location. Export weekly and before moving the file or clearing data. Restore replaces all entries after confirmation.</p>
+<br><div class="pair"><button class="primary" id="backup">Export JSON</button><button id="restore">Restore file</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden style="display:none">
+<p id="info" role="status" class="sub"></p>
+</details>
+<footer>Jan 4 – Dec 31 · New York time · Offline</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),key='daily-letter-2027-v1',start=Date.UTC(2027,0,4),day=86400000;
+const date=i=>new Date(start+i*day),fmt=(i,opts)=>date(i).toLocaleDateString('en-US',{...opts,timeZone:'UTC'});
+const short=i=>fmt(i,{month:'short',day:'numeric'}),weekName=j=>'W'+(j+1)+' · '+short(j*7);
+function current(){
+ const x=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+ const v=Object.fromEntries(x.map(p=>[p.type,p.value]));
+ return (Date.UTC(+v.year,+v.month-1,+v.day)-start)/day
+}
+const home=()=>Math.max(0,Math.min(51,Math.floor(current()/7))),end=w=>Math.min(362,w*7+7);
+let today=current(),w=home(),data={v:1,posts:{},live:{},reviews:{},config:{budget:'360',reserve:'60',fixed:'120',tips:'',tests:''}};
+const fields=['queue','spares','actual','note'],settings=Object.keys(data.config);
+function validate(d){
+ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ const index=(s,n)=>/^(0|[1-9]\d*)$/.test(s)&&Number(s)<n;
+ if(!obj(d)||d.v!==1||![d.posts,d.live,d.config,d.reviews].every(obj))return false;
+ return Object.entries(d.posts).every(([i,t])=>index(i,362)&&+i<=current()&&['Tip','Full test'].includes(t)) &&
+ Object.entries(d.live).every(([j,i])=>index(j,52)&&Number.isInteger(i)&&Math.floor(i/7)===+j&&i<362&&i<=current()) &&
+ Object.entries(d.reviews).every(([j,r])=>index(j,52)&&obj(r)&&Object.keys(r).every(f=>fields.includes(f)&&typeof r[f]==='string')) &&
+ settings.every(k=>typeof d.config[k]==='string')
+}
+function warn(msg){$('warning').hidden=false;$('warning').textContent=msg;$('save').textContent='Session only'}
+let locked=false;
+try{
+ const raw=localStorage.getItem(key);
+ if(raw!==null){const d=JSON.parse(raw);if(!validate(d))throw Error();data=d}
+ else {localStorage.setItem(key,JSON.stringify(data))}
+ $('save').textContent='Saved locally'
+}catch(e){locked=true;warn('Local storage unavailable or data unreadable. Changes may disappear. Export before closing and restore in a browser with storage enabled.')}
+function save(){
+ if(locked)return;
+ try{localStorage.setItem(key,JSON.stringify(data));$('save').textContent='Saved locally';$('warning').hidden=true}
+ catch(e){warn('Save failed. Export before closing this page.')}
+}
+for(let j=0;j<52;j++)$('week').add(new Option(weekName(j),j));
+function samples(s){
+ if(!s.trim())return [];
+ const a=s.trim().split(/[,\s]+/).map(Number);
+ return a.every(n=>isFinite(n)&&n>0)?a:null
+}
+function capacity(){
+ const c=data.config,t=samples(c.tips),f=samples(c.tests),room=+c.budget-c.reserve-c.fixed;
+ let msg='',over=false,mixed=false;
+ if(!t||!f||+c.budget<=0||+c.fixed<45||+c.reserve<0||c.reserve===''||!Number.isFinite(room))msg='Check the inputs. Use positive minutes for samples, at least 45 for overhead and zero or more for the reserve.';
+ else{
+ msg=room+' min available for posts each week.';
+ if(room<0){msg+=' Overhead and reserve alone exceed your limit.';over=true}
+ if(t.length){
+ const T=Math.max(...t),F=f.length?Math.max(...f):null;
+ msg+='\n7 tips need '+(7*T)+' min. '+(7*T<=room?'Fits.':'Over by '+(7*T-room)+' min.');
+ if(F!==null){
+ msg+='\n1 test + 6 tips need '+(F+6*T)+' min. '+(F+6*T<=room?'Fits.':'Over by '+(F+6*T-room)+' min.');
+ mixed=F+6*T<=room
+ }
+ over=7*T>room&&!mixed;
+ if(over)msg+='\nSimplify a tip and retime it. If neither mix fits, change capacity or get help before committing.';
+ else if(f.length&&!mixed)msg+='\nUse a tips-only week.';
+ }else msg+='\nTime a complete tip first.';
+ if(t.length<3||f.length<1)msg+='\nPilot incomplete. Aim for three tips and one test.';
+ }
+ $('estimate').textContent=msg;
+ return over
+}
+function summary(){
+ const p=Object.keys(data.posts).length,l=Object.keys(data.live).length,closed=Math.min(362,Math.max(0,today));
+ $('postTotal').textContent=$('postBar').value=p;$('liveTotal').textContent=$('liveBar').value=l;
+ const unlogged=closed-Object.keys(data.posts).filter(i=>+i<closed).length;
+ let missed=0;for(let j=0;j<52&&end(j)<=today;j++)if(data.live[j]===undefined)missed++;
+ $('pace').textContent=today<0?'Starts Monday, January 4 · Time your pilot below.':unlogged+' past days unlogged · '+missed+' closed weeks without a logged demo';
+ const count=Object.keys(data.posts).filter(i=>Math.floor(i/7)===w).length;
+ $('weekly').textContent=count+' / '+(end(w)-7*w)+' days';
+ const r=data.reviews[w]||{},prev=data.reviews[w-1]||{},tips=[],prior=[];
+ const filled=x=>x!==undefined&&x!=='';
+ const over=capacity();
+ const active=today>=w*7&&today<end(w);
+ const old=today>=end(w);
+ if(today<0)tips.push('Time three tips and one full test. Queue January 4 first, then cover the rest of launch week.');
+ else if(active){
+ if(!data.posts[today])tips.push('Check today’s send. If it failed, rule out a duplicate and publish a verified tip today.');
+ if(today>0&&!data.posts[today-1])tips.push('Check yesterday’s archive. If you missed it, leave it blank. Secure the next post before starting a new test.');
+ if(data.live[w]===undefined&&today%7>=3)tips.push(today%7===3?'Host the 45-minute paid demo at 7 pm ET or confirm a replacement this week.':'Check the live log. If still due, contact members and host all 45 minutes by '+short(end(w)-1)+'.');
+ if(today===end(w)-1){
+  tips.push(w===51?'Close the year. Check both annual totals and export your log.':'Review the week below and export a backup.');
+  if(w<2)tips.push('Recheck your pilot timings against actual work and adjust your blocks.');
+  if(w<51&&date(today+7).getUTCMonth()!==date(today).getUTCMonth())tips.push('Month-end review. Check the last four weeks below and move upcoming conflicts.');
+ }
+ }else if(old&&(count<end(w)-7*w||data.live[w]===undefined))tips.push('Check the archive and demo history. Log only actual deliveries. Leave misses visible and fix one cause for the next week.');
+ else if(!old)tips.push('Check conflicts before this week begins. Queue the earliest uncovered day and confirm the paid link.');
+ if(over)tips.push('Check the time budget below. Retime a smaller verified tip before planning more work.');
+ if(filled(r.actual)&&+r.actual>+data.config.budget)tips.push('Over budget. Drop optional work and recalculate next week with actual overhead.');
+ const target=Math.min(7,362-end(w));
+ if(target&&filled(r.queue)&&+r.queue<target)tips.push('Fill the next '+(target-r.queue)+' uncovered date(s) with tips before a comparison.');
+ if(target&&filled(r.spares)&&+r.spares<2)tips.push('Use spare capacity to rebuild two ready tips.');
+ const first=Math.max(0,w-3);
+ let windowPosts=0,windowLive=0,logged=0,exceeded=0;
+ for(let j=first;j<=w;j++){
+  for(let i=j*7;i<end(j);i++)if(data.posts[i])windowPosts++;
+  if(data.live[j]!==undefined)windowLive++;
+  const a=data.reviews[j]?.actual;
+  if(filled(a)){logged++;if(+a>+data.config.budget)exceeded++}
+ }
+ $('windowStats').textContent=short(first*7)+' – '+short(end(w)-1)+' (whole weeks shown) · '+windowPosts+'/'+(end(w)-first*7)+' posts · '+windowLive+'/'+(w-first+1)+' demos · '+exceeded+' of '+logged+' timed weeks over the current limit.';
+ if(exceeded>=2&&target)tips.push('At least two weeks over budget. Plan tips only and retime your process.');
+ if(w>0){
+ if(filled(prev.actual))prior.push(prev.actual+' min');
+ if(filled(prev.queue))prior.push(prev.queue+' queued');
+ if(filled(prev.spares))prior.push(prev.spares+' spare');
+ if(prev.note)prior.push(prev.note);
+ if(active&&((filled(prev.queue)&&+prev.queue<end(w)-w*7)||(filled(prev.spares)&&+prev.spares<2)))tips.push('Last review showed a short queue or low reserves. Check the first gap before adding a test.');
+ }
+ $('previous').textContent=prior.length?'Previous week · '+prior.join(' · '):'';
+ $('cue').textContent=old?'Week in review':active?'Next action':today<0?'Before launch':'Plan ahead';
+ $('action').textContent=tips.join('\n')||(old?'Week complete. Keep what worked and check your time cost.':'Today is covered. Check the next scheduled date, then stop.');
+ $('coach').classList.toggle('alert',over||!!(active&&today>0&&!data.posts[today-1])||!!(active&&today%7>3&&data.live[w]===undefined))
+}
+function mark(i,row){
+ for(const b of row.querySelectorAll('button'))b.setAttribute('aria-pressed',String(data.posts[i]===b.textContent));
+ row.querySelector('em').textContent=i===today?'Today':i<today&&!data.posts[i]?'Unlogged':''
+}
+function render(){
+ $('week').value=w;$('prev').disabled=w===0;$('next').disabled=w===51;
+ $('days').replaceChildren();$('demo').replaceChildren(new Option('Unlogged',''));
+ for(let i=w*7;i<end(w);i++){
+ const row=document.createElement('div');row.className='day'+(today===i?' today':'');
+ const title=document.createElement('strong');title.textContent=fmt(i,{weekday:'short'})+' '+short(i);title.append(document.createElement('em'));row.append(title);
+ for(const type of ['Tip','Full test']){
+ const b=document.createElement('button');b.textContent=type;b.disabled=i>today;b.setAttribute('aria-label',short(i)+' '+type);
+ b.onclick=()=>{if(i>current())return;if(data.posts[i]===type)delete data.posts[i];else data.posts[i]=type;mark(i,row);save();summary()};row.append(b)
+ }
+ mark(i,row);$('days').append(row);
+ if(i<=today)$('demo').add(new Option(fmt(i,{weekday:'short'})+' '+short(i),i))
+ }
+ $('demo').disabled=today<w*7;$('demo').value=data.live[w]??'';
+ $('reviewWeek').textContent=' · W'+(w+1);
+ for(const f of fields)$(f).value=data.reviews[w]?.[f]??'';
+ for(const f of settings)$(f).value=data.config[f];
+ summary()
+}
+$('prev').onclick=()=>{w--;render()};$('next').onclick=()=>{w++;render()};
+$('now').onclick=()=>{today=current();w=home();render()};$('week').onchange=e=>{w=+e.target.value;render()};
+$('demo').onchange=e=>{if(e.target.value==='')delete data.live[w];else data.live[w]=+e.target.value;save();summary()};
+for(const f of [...fields,...settings])$(f).oninput=()=>{
+ const dest=settings.includes(f)?data.config:(data.reviews[w]??={});
+ dest[f]=$(f).value;save();summary()
+};
+$('backup').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='daily-letter-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ $('info').textContent='Check that the JSON file is in your downloads.'
+};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+ const d=JSON.parse(await f.text());if(!validate(d))throw Error();
+ if(confirm('Replace this tracker with '+Object.keys(d.posts).length+' posts and '+Object.keys(d.live).length+' demo weeks?')){
+ data=d;locked=false;save();render();$('info').textContent='Backup loaded. Check the save status above.'
+ }
+ }catch(err){$('info').textContent='Invalid backup or future deliveries. Current entries kept.'}
+ e.target.value=''
+};
+function rollover(){if(today!==current()){const wasHere=w===Math.max(0,Math.min(51,Math.floor(today/7)));today=current();if(wasHere)w=home();render()}}
+document.addEventListener('visibilitychange',rollover);setInterval(rollover,30000);render();
+</script>
+</body>
+</html>

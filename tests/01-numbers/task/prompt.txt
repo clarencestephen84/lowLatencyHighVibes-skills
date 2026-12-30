@@ -1,0 +1,1 @@
+expenses.csv is my card and bank export for 2026. How much did I spend in total, how much in each category, and which month cost me the most? Keep it short. I'm going to use these numbers for my budget.

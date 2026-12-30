@@ -1,0 +1,248 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Newsletter 2027//Plan//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Daily Newsletter 2027
+BEGIN:VEVENT
+UID:nl2027-001@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART:20261227T090000
+DTEND:20261227T110000
+SUMMARY:Pre-launch: time full test #1
+DESCRIPTION:Run one complete Claude vs ChatGPT test from blank page to fini
+ shed post with a stopwatch running. Write down the total minutes in tracke
+ r.html. Keep the post - it goes out in launch week. While testing\, note e
+ very small finding that could be a quick tip.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pre-launch: time full test #1
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-002@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART:20261229T200000
+DTEND:20261229T210000
+SUMMARY:Pre-launch: time 3 quick tips
+DESCRIPTION:Write 3 quick tips with a stopwatch running. Record minutes for
+  each. Also write your smallest acceptable tip (the floor post) and time t
+ hat separately.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pre-launch: time 3 quick tips
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-003@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270102T090000
+DTEND:20270102T120000
+SUMMARY:Pre-launch: time full test #2 + more tips
+DESCRIPTION:Second timed full test. Then quick tips until you have 2 full t
+ ests and 8 tips finished. If you run out of time\, stop - launch week can 
+ be all tips.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pre-launch: time full test #2 + more tips
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-004@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270103T090000
+DTEND:20270103T110000
+SUMMARY:Pre-launch: schedule week 1\, set the mix
+DESCRIPTION:1) Schedule Jan 4-10 in your newsletter tool (7 posts). 2) Keep
+  3 spare tips unscheduled as the bank. 3) Put your timings into the calcul
+ ator in tracker.html and write down your weekly mix. 4) Tell paid subscrib
+ ers the demo day and time. 5) Read the 'When you slip' section of plan.md 
+ once.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pre-launch: schedule week 1\, set the mix
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-005@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270104T203000
+DTEND:20270104T204000
+RRULE:FREQ=DAILY;UNTIL=20271231T235959
+SUMMARY:Newsletter: tick today\, confirm tomorrow is scheduled
+DESCRIPTION:2 minutes. Open tracker.html. Tick today's post. Check tomorrow
+ 's post is scheduled. If it is not: schedule a tip from the bank now\, bef
+ ore doing anything else. Update the 'posts ready ahead' number.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Newsletter: tick today\, confirm tomorrow is scheduled
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-006@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270106T190000
+DTEND:20270106T194500
+RRULE:FREQ=WEEKLY;BYDAY=WE;UNTIL=20271231T235959
+SUMMARY:LIVE DEMO for paid subscribers (45 min)
+DESCRIPTION:Weekly 45-minute live demo. Simplest format: run this week's fu
+ ll test live\, then publish the write-up as tomorrow's post. If you cannot
+  make this slot\, reschedule inside the same Mon-Sun week and tell subscri
+ bers today.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:LIVE DEMO for paid subscribers (45 min)
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-007@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270109T090000
+DTEND:20270109T110000
+RRULE:FREQ=WEEKLY;BYDAY=SA;UNTIL=20271231T235959
+SUMMARY:Full test session
+DESCRIPTION:Run and write the week's full test(s) and rehearse Wednesday's 
+ demo. Time-box: stop at your measured time plus a quarter. If the box runs
+  out\, publish what you have as part 1 or turn it into a tip. Note 3 quick
+ -tip ideas before you close the laptop. Block length is a placeholder - re
+ size it once you have real timings.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Full test session
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-008@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270110T090000
+DTEND:20270110T110000
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20271231T235959
+SUMMARY:Batch: write and schedule next week's posts
+DESCRIPTION:Write the coming week's quick tips and schedule all 7 days (Mon
+ -Sun). Finish with at least 7 posts ready ahead. Block length is a placeho
+ lder - resize it once you have real timings.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Batch: write and schedule next week's posts
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-009@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270110T110000
+DTEND:20270110T111500
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20271231T235959
+SUMMARY:Weekly goal check (15 min)
+DESCRIPTION:Five numbers from tracker.html: 1) days published this week (ta
+ rget 7 of 7). 2) demo done (1 of 1). 3) posts ready ahead (target 7 or mor
+ e). 4) hours spent vs your budget. 5) days you wrote and published on the 
+ same day (target 0-1). Then set next week's mode: 7+ ready = normal mix. 3
+ -6 = tips only. Under 3 = floor posts only until back to 7.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Weekly goal check (15 min)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-010@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+TRANSP:TRANSPARENT
+SUMMARY:Day 1 of 362: first post goes out
+DESCRIPTION:Week 1 should already be scheduled. Tonight: tick the tracker.
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-011@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+TRANSP:TRANSPARENT
+SUMMARY:Checkpoint\, day 14: lock in your weekly mix
+DESCRIPTION:You now have two weeks of real timings. Use the calculator in t
+ racker.html to set how many full tests per week fit your hours. Change the
+  calendar block lengths to match.
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-012@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+TRANSP:TRANSPARENT
+SUMMARY:Checkpoint\, day 30
+DESCRIPTION:In the oldest study\, about 55% of resolvers were still going a
+ t one month. Check: publishing rate\, posts ready ahead\, hours per week. 
+ If hours are over budget two weeks running\, cut one full test per week.
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-013@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+TRANSP:TRANSPARENT
+SUMMARY:Checkpoint\, day 66
+DESCRIPTION:Around here a daily action starts to feel automatic for the ave
+ rage person (range is wide: 18 to 254 days). Ask: which part still takes e
+ ffort? Fix that part\, not the whole plan.
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-014@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+TRANSP:TRANSPARENT
+SUMMARY:Quarter check 1 (day 91) + tips-only week ahead
+DESCRIPTION:Full review using plan.md section 5. Next week is a planned lig
+ ht week: tips only\, rebuild the bank.
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-015@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+TRANSP:TRANSPARENT
+SUMMARY:Quarter check 2\, halfway (day 182) + tips-only week ahead
+DESCRIPTION:Full review using plan.md section 5. Next week is a planned lig
+ ht week: tips only\, rebuild the bank.
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-016@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+TRANSP:TRANSPARENT
+SUMMARY:Quarter check 3 (day 273) + tips-only week ahead
+DESCRIPTION:Full review using plan.md section 5. Next week is a planned lig
+ ht week: tips only. Start building the December holiday bank: aim for 14 p
+ osts ready by Dec 12.
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-017@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+TRANSP:TRANSPARENT
+SUMMARY:Holiday bank check: 14 posts ready?
+DESCRIPTION:Late December is the most likely place for the year to break. H
+ ave 14 posts ready ahead by today.
+END:VEVENT
+BEGIN:VEVENT
+UID:nl2027-018@daily-newsletter.local
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+TRANSP:TRANSPARENT
+SUMMARY:Day 362 of 362: final post
+DESCRIPTION:Last post of the year. Export your tracker backup and read your
+  numbers.
+END:VEVENT
+END:VCALENDAR
