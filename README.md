@@ -1,10 +1,10 @@
 # lowLatencyHighVibes: the skills
 
-**AI projects on small rigs and big ones**
+**Size doesn't matter. What you build does.**
 
 Real AI projects, built and shown step by step: what you can do with one small graphics card, and what you can do with a lot more.
 
-This is the skills pack from the [lowLatencyHighVibes](https://lowlatencyhighvibes.substack.com) newsletter. Most posts run one real task on both Claude and ChatGPT, score it with a script, and come with a skill. All the skills live here. The test behind each one (the prompt, the files, the answers and the scores) is added by the day its post goes out (the launch post's test is here before that).
+This is the skills pack from the [lowLatencyHighVibes](https://lowlatencyhighvibes.clarencestephen.com) newsletter. Most posts run one real task on both Claude and ChatGPT, score it with a script, and come with a skill. All the skills live here. The test behind each one (the prompt, the files, the answers and the scores) is added by the day its post goes out (the launch post's test is here before that).
 
 The newsletter is **lowLatencyHighVibes**. This GitHub repo is `lowLatencyHighVibes-skills`, and the plugin you install from it is `lowlatencyhighvibes`.
 
@@ -30,7 +30,7 @@ Pick the tool you use.
 
 When you paste it, Claude Code asks twice before it installs. Press **y** to add the marketplace (this repo), then **Enter** on **Install for you (user scope)**. The line needs Claude Code 2.1.275 or later: `claude --version` in your terminal shows yours, and `claude update` gets the newest.
 
-That downloads this whole repo, tests included: about 0.4 MB, and 1.7 MB on your disk. Both grow as tests are added. To keep the tests off your disk (about 0.7 MB instead), run these two lines in your terminal. The download itself is the same size:
+That downloads this whole repo, tests included: about 0.4 MB, and 1.6 MB on your disk. Both grow as tests are added. To keep the tests off your disk (about 0.7 MB instead), run these two lines in your terminal. The download itself is the same size:
 
 ```
 claude plugin marketplace add clarencestephen84/lowLatencyHighVibes-skills --sparse .claude-plugin skills
